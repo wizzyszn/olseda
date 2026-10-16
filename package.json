@@ -1,0 +1,26 @@
+{
+  "name": "olseda-events-site",
+  "private": true,
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "build:html": "node scripts/build-static.mjs",
+    "build:css": "tailwindcss -i ./src/styles.css -o ./dist/site/assets/css/site.css --minify",
+    "build": "pnpm build:html && pnpm build:css",
+    "dev": "pnpm build && python3 -m http.server 8081 --directory dist/site",
+    "e2e": "node tests/static-e2e.mjs",
+    "crawl": "node tests/static-crawl.mjs",
+    "qa": "pnpm build && pnpm crawl && pnpm e2e",
+    "package": "node scripts/package-static.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "playwright-core": "^1.56.1",
+    "tailwindcss": "^4.3.3"
+  },
+  "dependencies": {
+    "lenis": "^1.3.27"
+  }
+}

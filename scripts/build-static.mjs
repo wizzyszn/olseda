@@ -1,0 +1,207 @@
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+
+const root = new URL('..', import.meta.url).pathname;
+const out = join(root, 'dist/site');
+const domain = 'https://olsedaevents.co.uk';
+const phoneDisplay = '+44 7523 288220';
+const phoneHref = '+447523288220';
+const email = 'info@olsedaevents.co.uk';
+const googleReviews = 'https://www.google.com/search?hl=en-GB&q=EventsbyOlseda&kgmid=%2Fg%2F11zy0ltf54';
+const assetVersion = Date.now().toString(36);
+
+const routes = [
+  '/', '/services/', '/services/event-decoration/', '/services/private-catering/',
+  '/services/drinks-services/', '/services/kids-experiences/', '/portfolio/', '/about/',
+  '/how-it-works/', '/reviews/', '/faq/', '/book-your-event/', '/privacy-policy/'
+];
+
+const nav = [
+  ['Home', '/'], ['Services', '/services/'], ['Portfolio', '/portfolio/'],
+  ['About', '/about/'], ['Contact', '/book-your-event/']
+];
+
+const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+function header(path) {
+  const links = nav.map(([label, href]) => {
+    const active = href === '/' ? path === '/' : path.startsWith(href);
+    return `<a href="${href}"${active ? ' aria-current="page"' : ''} class="py-3 text-[0.8rem] font-semibold tracking-[0.02em] transition hover:text-gold-dark ${active ? 'text-gold-dark underline decoration-gold underline-offset-8' : 'text-ink'}">${label}</a>`;
+  }).join('');
+  return `
+  <a href="#main-content" class="sr-only z-[100] bg-black px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+  <header class="relative z-50 border-b border-line bg-white">
+    <div class="shell grid min-h-[88px] grid-cols-[210px_1fr_auto] items-center gap-10 max-md:min-h-[72px] max-md:grid-cols-[165px_1fr]">
+      <a href="/" aria-label="Olseda Events home"><img class="w-[205px] max-md:w-[158px]" src="/assets/images/olseda-logo.webp" width="780" height="380" alt="EventsbyOlseda"></a>
+      <nav aria-label="Primary navigation" class="flex items-center justify-center gap-7 max-md:hidden">${links}</nav>
+      <a href="/book-your-event/" class="button-primary min-w-36 max-md:hidden">Plan your event</a>
+      <button data-menu-button type="button" class="menu-toggle ml-auto grid size-11 place-items-center md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div id="mobile-menu" data-mobile-menu hidden class="fixed inset-x-0 top-[73px] h-[calc(100dvh-73px)] border-t border-line bg-white px-6 py-8 md:hidden">
+      <nav aria-label="Mobile navigation" class="grid">${links}</nav>
+      <a href="/book-your-event/" class="button-primary mt-8 w-full">Plan your event</a>
+      <a href="tel:${phoneHref}" class="button-secondary mt-3 w-full">Call ${phoneDisplay}</a>
+    </div>
+  </header>`;
+}
+
+function footer() {
+  return `
+  <footer class="border-t border-white/15 bg-black py-10 text-white">
+    <div class="shell">
+      <div class="grid items-start gap-8 md:grid-cols-[1.2fr_1.5fr_1fr] md:gap-12">
+        <a href="/" class="font-display text-xl text-gold">EventsbyOlseda</a>
+        <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-3 text-xs text-neutral-300"><a class="hover:text-white" href="/">Home</a><a class="hover:text-white" href="/services/">Services</a><a class="hover:text-white" href="/portfolio/">Portfolio</a><a class="hover:text-white" href="/about/">About</a><a class="hover:text-white" href="/book-your-event/">Contact</a></nav>
+        <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a></div>
+      </div>
+      <div class="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-[0.68rem] text-neutral-500"><span>© ${new Date().getUTCFullYear()} Olseda Events. All rights reserved.</span><a href="/privacy-policy/" class="hover:text-white">Privacy</a></div>
+    </div>
+  </footer>`;
+}
+
+function page({ path, title, description, body, robots = 'index, follow', schema = true }) {
+  const canonical = `${domain}${path}`;
+  const jsonLd = schema ? `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Olseda Events',
+    alternateName: 'EventsbyOlseda', url: domain, telephone: phoneHref, email,
+    areaServed: { '@type': 'Country', name: 'United Kingdom' },
+    serviceType: ['Event decoration', 'Private catering', 'Drinks services', "Kids' experiences"]
+  })}</script>` : '';
+  return `<!doctype html>
+<html lang="en-GB"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)} | Olseda Events</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots}">
+  <link rel="canonical" href="${canonical}"><link rel="icon" href="/assets/images/olseda-logo.webp">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Olseda Events"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${domain}/assets/images/event-table.webp">
+  <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/css/lenis.css?v=${assetVersion}"><link rel="stylesheet" href="/assets/css/site.css?v=${assetVersion}">
+  ${jsonLd}
+</head><body>
+${header(path)}
+<div class="scroll-progress" aria-hidden="true"></div>
+<main id="main-content">${body}</main>
+${footer()}
+<script src="/assets/js/lenis.min.js?v=${assetVersion}" defer></script>
+<script src="/assets/js/site.js?v=${assetVersion}" defer></script>
+</body></html>`;
+}
+
+const pageHero = (kicker, title, intro) => {
+  const image = /catering/i.test(kicker) ? 'private-catering.webp' : /kid/i.test(kicker) ? 'kids-experiences.webp' : /about|review/i.test(kicker) ? 'about-olseda.webp' : 'hero-table-wide.webp';
+  if (kicker === 'Privacy') return `<section class="page-hero page-hero-plain"><div class="shell"><div class="page-hero-copy"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p></div></div></section>`;
+  return `<section class="page-hero page-hero-image"><div class="page-hero-copy" data-reveal><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p><a class="text-link mt-7" href="${kicker === 'Start your enquiry' ? '#enquire' : '/book-your-event/'}">Start an enquiry</a></div><figure class="page-hero-media" data-reveal><img src="/assets/images/${image}" alt="Olseda Events celebration detail" width="1672" height="941"></figure></section>`;
+};
+
+const serviceCards = () => `<div class="service-list">
+  ${serviceCard('01', 'event-table.webp', 'Blue napkins and gold table details styled for an event', 'Event Decoration', 'Creative, customised styling that brings your occasion to life.', '/services/event-decoration/')}
+  ${serviceCard('02', 'private-catering.webp', 'Freshly prepared event meals arranged for service', 'Private Catering', 'Personalised food service planned around your guests and event.', '/services/private-catering/')}
+  ${serviceCard('03', 'event-table.webp', 'Glassware arranged as part of an event table setting', 'Drinks Services', 'Refreshments and drink arrangements to complement the occasion.', '/services/drinks-services/')}
+  ${serviceCard('04', 'kids-experiences.webp', "Colourful party bags prepared for a children's celebration", "Kids' Experiences", "Engaging details created to make children's celebrations feel special.", '/services/kids-experiences/')}
+</div>`;
+
+function serviceCard(number, image, alt, title, copy, href) {
+  return `<article class="service-card" data-reveal><div class="service-card-image"><img src="/assets/images/${image}" alt="${alt}" width="900" height="700" loading="lazy"></div><div class="service-card-content"><span class="kicker">Service ${number} / 04</span><h3>${title}</h3><p>${copy}</p><a class="text-link" href="${href}">Explore service <span aria-hidden="true">↗</span></a></div></article>`;
+}
+
+const processSection = () => `<section class="section"><div class="shell grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20"><div><p class="kicker">Our process</p><h2 class="section-title mt-4 max-w-[9ch]">From first idea to final detail.</h2><p class="mt-6 max-w-sm leading-8 text-muted">A clear, collaborative path designed to make planning feel considered and straightforward.</p><a class="text-link mt-8" href="/book-your-event/">Start your enquiry</a></div><div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+  ${[['01','Tell us your vision','Share the event, date, location, guest count and services you have in mind.'],['02','Receive a tailored proposal','We shape the details around your occasion rather than forcing a fixed package.'],['03','Confirm the details','We agree the practical arrangements before your event is confirmed.'],['04','We create, you celebrate','Our team brings the agreed experience together for your guests.']].map(([n,t,c]) => `<article class="border-t border-gold pt-4"><span class="kicker">${n}</span><h3 class="mt-8 font-display text-[1.45rem] leading-tight">${t}</h3><p class="mt-4 text-sm leading-7 text-muted">${c}</p></article>`).join('')}
+  </div></div></section>`;
+
+const faqSection = (full = false) => {
+  const questions = [
+    ['Do you provide services across the UK?', 'Yes. Include your venue or postcode so we can discuss the practical details for your event.'],
+    ['Can I book more than one service?', "Yes. You can enquire about decoration, private catering, drinks services and kids' experiences together or individually."],
+    ['What information should I include?', 'Share your event type, preferred date, location, expected guest count and the services you are considering.'],
+    ...(full ? [['Can I call instead of using the form?', `Yes. Call <a class="underline" href="tel:${phoneHref}">${phoneDisplay}</a> to discuss your enquiry.`]] : [])
+  ];
+  return `<section class="section"><div class="shell grid gap-10 lg:grid-cols-[0.75fr_1.25fr]"><div><p class="kicker">Before you enquire</p><h2 class="section-title mt-3">A few useful answers.</h2></div><div class="divide-y divide-line border-y border-line">${questions.map(([q,a]) => `<details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-bold">${q}<span class="text-xl font-normal group-open:rotate-45">+</span></summary><p class="max-w-2xl pt-4 text-sm leading-7 text-muted">${a}</p></details>`).join('')}${full ? '' : '<a class="text-link my-6" href="/faq/">View all FAQs</a>'}</div></div></section>`;
+};
+
+function enquirySection() {
+  return `<section id="enquire" class="section bg-black text-white"><div class="shell grid gap-12 lg:grid-cols-[0.62fr_1.38fr] lg:gap-16">
+    <div class="lg:pt-4"><p class="kicker text-gold">Get in touch</p><h2 class="section-title mt-4 max-w-[9ch]">Tell us about your event.</h2><p class="mt-6 max-w-sm text-sm leading-7 text-neutral-300">Whether you have a clear vision or just the beginnings of an idea, we'd love to hear from you. Complete the form and our team will be in touch.</p><div class="mt-10 grid gap-3 text-sm"><a class="flex max-w-sm justify-between border-b border-white/20 py-3" href="tel:${phoneHref}"><span>Call ${phoneDisplay}</span><span aria-hidden="true">→</span></a><a class="flex max-w-sm justify-between border-b border-white/20 py-3" href="mailto:${email}"><span>${email}</span><span aria-hidden="true">→</span></a></div></div>
+    ${enquiryForm()}
+  </div></section>`;
+}
+
+function enquiryForm() {
+  return `<form data-enquiry-form data-endpoint="" class="border border-line bg-white p-6 text-ink sm:p-8" action="mailto:${email}" method="post" enctype="text/plain">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="field"><label for="full_name">Full name *</label><input id="full_name" name="full_name" autocomplete="name" required></div>
+      <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="event_type">Event type *</label><select id="event_type" name="event_type" required><option value="">Choose one</option><option>Wedding</option><option>Birthday</option><option>Private celebration</option><option>Corporate event</option><option>Children's celebration</option><option>Other</option></select></div>
+      <div class="field"><label for="event_date">Preferred date</label><input id="event_date" name="event_date" type="date"></div>
+      <div class="field"><label for="venue_or_postcode">Venue or postcode *</label><input id="venue_or_postcode" name="venue_or_postcode" required></div>
+      <div class="field"><label for="guest_count">Estimated guest count</label><input id="guest_count" name="guest_count" type="number" min="1" inputmode="numeric"></div>
+      <div class="field"><label for="budget">Estimated budget</label><input id="budget" name="budget" placeholder="For example, around £5,000"></div>
+    </div>
+    <fieldset class="mt-6"><legend class="fieldset-label">Services you're interested in *</legend><div class="mt-3 grid gap-3 sm:grid-cols-2">${['Event decoration','Private catering','Drinks services',"Kids' experiences"].map((item) => `<label class="flex items-center gap-3 rounded-sm border border-line p-3 text-sm"><input type="checkbox" name="services" value="${item}"> ${item}</label>`).join('')}</div></fieldset>
+    <div class="field mt-6"><label for="event_details">Tell us about your event *</label><textarea id="event_details" name="event_details" required></textarea></div>
+    <label class="mt-5 flex items-start gap-3 text-xs leading-6 text-muted"><input class="mt-1" type="checkbox" name="privacy_consent" required> <span>I agree that Olseda Events may use these details to respond to my enquiry. Read the <a class="underline" href="/privacy-policy/">privacy notice</a>.</span></label>
+    <div data-form-status class="form-status mt-5" role="status" aria-live="polite"></div>
+    <button class="button-primary mt-6 w-full sm:w-auto" type="submit">Send my enquiry</button>
+    <p class="mt-4 text-xs leading-5 text-muted">Until a form service is connected, submitting opens your email app with the completed enquiry.</p>
+  </form>`;
+}
+
+const home = page({ path: '/', title: 'Event Styling, Catering and Experiences Across the UK', description: "Thoughtful event decoration, private catering, drinks services and kids' experiences for celebrations across the UK.", body: `
+  <section class="relative min-h-[690px] overflow-hidden bg-black text-white lg:min-h-[760px]">
+    <img data-parallax class="hero-image absolute inset-0 h-full w-full object-cover object-center" src="/assets/images/hero-table-wide.webp" alt="An elegant blue, white and gold table setting prepared for an Olseda event" width="1672" height="941" fetchpriority="high">
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.74)_0%,rgba(0,0,0,0.52)_42%,rgba(0,0,0,0.05)_78%)]"></div>
+    <div class="shell relative flex min-h-[690px] items-end pb-20 pt-20 lg:min-h-[760px] lg:items-center lg:pb-12 lg:pt-12"><div class="home-hero-content max-w-[860px]"><p class="mb-5 text-[0.67rem] font-bold uppercase tracking-[0.25em] text-gold">Olseda Events · United Kingdom</p><h1 class="display-title max-w-[17ch]">Beautiful moments,<br class="hidden lg:block"> thoughtfully created.</h1><p class="mt-7 max-w-lg text-sm leading-7 text-white/90 sm:text-base">Event styling, catering, drinks and kids' experiences for celebrations across the UK.</p><div class="mt-9 grid max-w-[420px] grid-cols-1 gap-3 sm:flex sm:max-w-none"><a class="button-primary" href="/book-your-event/">Plan your event</a><a class="button-secondary text-white" href="tel:${phoneHref}">Call ${phoneDisplay}</a></div></div></div>
+    <a href="#services" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-3xl font-extralight text-white" aria-label="Explore services">↓</a>
+  </section>
+  <section id="services" class="section"><div class="shell"><div class="mb-16 grid items-end gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20"><div><p class="kicker">What we do</p><h2 class="section-title mt-4 max-w-[9ch]">One team, every detail.</h2></div><p class="max-w-2xl leading-8 text-muted">From the first idea to the final guest, we bring styling, flavour and thoughtful experiences together. Choose one service or ask us to coordinate several parts of your celebration.</p></div>${serviceCards()}</div></section>
+  <section class="section bg-black text-white"><div class="shell"><div class="mb-12 flex items-end justify-between gap-6"><div><p class="kicker text-gold">Selected work</p><h2 class="section-title mt-4">Celebrations, beautifully considered.</h2></div><a class="text-link max-sm:hidden" href="/portfolio/">View the portfolio</a></div><div class="grid gap-5 md:grid-cols-3">${[['event-table.webp','Elegant table styling'],['private-catering.webp','Private event catering'],['kids-experiences.webp',"Kids' party experience"]].map(([img,cap]) => `<figure><img class="aspect-[4/3] w-full object-cover" src="/assets/images/${img}" alt="${cap}" width="700" height="800" loading="lazy"><figcaption class="mt-4 font-display text-xl text-white">${cap}</figcaption></figure>`).join('')}</div></div></section>
+  ${processSection()}
+  <section class="border-y border-line py-20 md:py-28"><div class="shell grid items-center gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:gap-16"><div><p class="kicker">Kind words</p><h2 class="section-title mt-4 max-w-[9ch]">Kind words, verified at source.</h2><p class="mt-6 max-w-md leading-8 text-muted">Read current customer feedback for EventsbyOlseda directly on Google.</p><a class="text-link mt-7" href="${googleReviews}" target="_blank" rel="noopener noreferrer">Read Google reviews</a></div><figure class="h-[460px] overflow-hidden"><img class="h-full w-full object-cover object-top" src="/assets/images/about-olseda.webp" alt="An Olseda event stylist arranging floral decorations" width="900" height="600"></figure></div></section>
+  ${enquirySection()}` });
+
+const serviceData = {
+  '/services/event-decoration/': ['Event decoration','Spaces designed around your celebration.','Creative, customised event styling that brings your vision to life.','event-table.webp','Blue, white and gold table styling created for an event','Your setting','A considered look for the occasion.','Tell us about your venue, event type, colour ideas and the atmosphere you want to create. We will use those details to shape a tailored decoration proposal.',['Weddings and private celebrations',"Birthdays and children's parties",'Corporate occasions','Table and room styling'],'Discuss your event styling'],
+  '/services/private-catering/': ['Private catering','Food planned for your guests and occasion.','Personalised catering shaped around the event details you share with us.','private-catering.webp','Prepared rice and chicken portions for event catering','Your menu brief','Start with the practical details.','Share your date, venue, expected guest count and event type. Include dietary or service requirements in your enquiry so they can be discussed as part of the proposal.',['Private celebrations','Weddings and birthdays','Corporate events','Guest and dietary requirements discussed before confirmation'],'Discuss private catering'],
+  '/services/drinks-services/': ['Drinks services','Refreshments that complement the occasion.','Drink arrangements planned as part of your wider event experience.','event-table.webp','Event glassware arranged beside an elegant table setting','Your event details','A tailored drinks conversation.','Tell us your event type, date, location and guest count, along with the refreshments you have in mind. We will discuss what fits the occasion and how it connects with your other services.',['Private celebrations','Weddings and birthdays','Corporate occasions','Available alongside styling or catering enquiries'],'Discuss drinks services'],
+  '/services/kids-experiences/': ["Kids' experiences","Thoughtful details for children's celebrations.",'Fun, engaging experiences designed around the children and the occasion.','kids-experiences.webp',"Colourful party bags arranged for a children's celebration",'Their celebration','Make the younger guests feel included.','Share the age group, event type, location, guest count and ideas you already have. Olseda Events will use your brief to discuss suitable details for the celebration.',["Children's birthdays","Kids' experiences within family celebrations",'Party details and guest treats','Available with decoration or catering enquiries'],"Discuss a kids' experience"]
+};
+
+const pages = new Map([['/', home]]);
+
+pages.set('/services/', page({ path:'/services/', title:'Event Services', description:"Explore Olseda Events decoration, catering, drinks and children's experience services across the UK.", body:`${pageHero('Services','One team, every detail.',"Bring decoration, food, drinks and children's experiences together, or choose the service your event needs most.")}<section class="section"><div class="shell">${serviceCards()}</div></section>${processSection()}${enquirySection()}` }));
+
+for (const [path, data] of Object.entries(serviceData)) {
+  const [kicker,title,intro,image,alt,subKicker,subTitle,copy,items,cta] = data;
+  pages.set(path, page({ path, title: `${kicker} Services`, description: intro, body:`${pageHero(kicker,title,intro)}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[520px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/${image}" alt="${alt}" width="900" height="1100"></figure><div><p class="kicker">${subKicker}</p><h2 class="section-title mt-3">${subTitle}</h2><p class="mt-6 leading-8 text-muted">${copy}</p><ul class="mt-6 divide-y divide-line border-y border-line text-sm">${items.map(i=>`<li class="py-3">${i}</li>`).join('')}</ul><a class="button-primary mt-8" href="/book-your-event/">${cta}</a></div></div></section>${enquirySection()}` }));
+}
+
+pages.set('/about/', page({ path:'/about/', title:'About Olseda Events', description:'Meet Olseda Events, bringing event styling, hospitality and thoughtful experiences together for celebrations across the UK.', body:`${pageHero('About Olseda Events','Celebrations shaped with care.','We bring thoughtful planning, inviting spaces, refreshments and enjoyable experiences together for occasions across the UK.')}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[560px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/about-olseda.webp" alt="An Olseda event stylist arranging white floral decorations" width="900" height="1158"></figure><div><p class="kicker">Our approach</p><h2 class="section-title mt-3">Personal details. One coordinated experience.</h2><p class="mt-6 leading-8 text-muted">Olseda Events is a creative event and hospitality brand specialising in event decoration, drinks services, private catering and kids' experiences.</p><p class="mt-4 leading-8 text-muted">From intimate gatherings and private parties to birthdays, weddings, corporate events and children's celebrations, every enquiry begins with the occasion you want to create.</p><a class="button-primary mt-8" href="/book-your-event/">Tell us about your event</a></div></div></section>${processSection()}` }));
+
+pages.set('/how-it-works/', page({ path:'/how-it-works/', title:'How It Works', description:'See how Olseda Events turns your event brief into a tailored celebration.', body:`${pageHero('How it works','A clear path to your celebration.','Start with the details you know. We will use them to discuss the right services and next steps for your event.')}${processSection()}${enquirySection()}` }));
+pages.set('/faq/', page({ path:'/faq/', title:'Frequently Asked Questions', description:'Answers about booking Olseda Events services, locations and event information.', body:`${pageHero('Frequently asked questions','Questions before you enquire?','These answers cover the information confirmed for launch. Tell us about your event if your question is not listed.')}${faqSection(true)}${enquirySection()}` }));
+pages.set('/reviews/', page({ path:'/reviews/', title:'Customer Reviews', description:'Read current EventsbyOlseda customer feedback on Google.', body:`${pageHero('Client feedback','Feedback you can verify.','Visit the EventsbyOlseda Google profile to read current customer reviews at source.')}<section class="section"><div class="shell"><a class="button-primary" href="${googleReviews}" target="_blank" rel="noopener noreferrer">Read Google reviews</a></div></section>${enquirySection()}` }));
+pages.set('/portfolio/', page({ path:'/portfolio/', title:'Event Portfolio', description:'Explore recent table styling, catering and kids’ celebration work by Olseda Events.', body:`${pageHero('Selected work','Celebrations brought to life.','A selection of event styling, catering and children’s celebration details created by Olseda Events.')}<section class="section bg-black text-white"><div class="shell"><div class="mb-10 grid gap-6 md:grid-cols-[0.7fr_1.3fr]"><p class="kicker text-gold">A closer look</p><p class="max-w-2xl font-display text-3xl leading-tight sm:text-4xl">Every gathering is made of details. Here are a few of ours.</p></div><div class="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-10"><figure class="md:row-span-2"><img class="h-[540px] w-full object-cover md:h-[980px]" src="/assets/images/event-table.webp" alt="Blue napkin and gold-rimmed table styling by Olseda Events" width="1290" height="1744"><figcaption class="mt-4 text-xs uppercase tracking-[0.15em] text-neutral-300">Event styling · considered from every angle</figcaption></figure><figure><img class="h-[350px] w-full object-cover md:h-[450px]" src="/assets/images/private-catering.webp" alt="Freshly prepared meals for an Olseda catered event" width="1282" height="1358"><figcaption class="mt-4 text-xs uppercase tracking-[0.15em] text-neutral-300">Private catering · made for your guests</figcaption></figure><figure><img class="h-[350px] w-full object-cover md:h-[450px]" src="/assets/images/kids-experiences.webp" alt="Colourful party gifts for a children's event" width="1290" height="1850"><figcaption class="mt-4 text-xs uppercase tracking-[0.15em] text-neutral-300">Kids' experiences · thoughtful little touches</figcaption></figure></div></div></section><section class="section"><div class="shell grid items-end gap-8 md:grid-cols-[1fr_auto]"><div><p class="kicker">Your celebration</p><h2 class="section-title mt-4">Let's create the next one together.</h2></div><a class="button-primary" href="/book-your-event/">Plan your event</a></div></section>${enquirySection()}` }));
+pages.set('/book-your-event/', page({ path:'/book-your-event/', title:'Book Your Event', description:'Tell Olseda Events about your celebration and request a tailored event proposal.', body:`${pageHero('Start your enquiry','Let’s plan something memorable.','Share what you know so far. Olseda Events will use your brief to discuss services, practical details and the next step.')}${enquirySection()}` }));
+pages.set('/privacy-policy/', page({ path:'/privacy-policy/', title:'Privacy Notice', description:'How Olseda Events handles information submitted through this website.', body:`${pageHero('Privacy','How we handle your information.','This notice explains how enquiry details are used when you contact Olseda Events.')}<section class="section"><div class="shell max-w-4xl space-y-8 leading-8 text-muted"><div><h2 class="font-display text-2xl text-ink">Information you provide</h2><p class="mt-3">When you enquire, you may provide your name, email address, telephone number and details about your event. Olseda Events uses this information to respond to your request and discuss its services.</p></div><div><h2 class="font-display text-2xl text-ink">Sharing and retention</h2><p class="mt-3">Your information should only be shared with service providers needed to operate the website or respond to your enquiry. Enquiry details should be retained only as long as reasonably required for those purposes and applicable legal obligations.</p></div><div><h2 class="font-display text-2xl text-ink">Contact</h2><p class="mt-3">For questions about your information, email <a class="underline text-ink" href="mailto:${email}">${email}</a>.</p></div></div></section>` }));
+
+const notFound = page({ path:'/404.html', title:'Page Not Found', description:'The requested page could not be found.', robots:'noindex, follow', schema:false, body:`<section class="section min-h-[55vh]"><div class="shell"><p class="kicker">404</p><h1 class="display-title mt-4">This page could not be found.</h1><p class="mt-5 text-muted">The link may have changed or the page may no longer exist.</p><a class="button-primary mt-8" href="/">Return home</a></div></section>` });
+
+await rm(out, { recursive: true, force: true });
+await mkdir(join(out, 'assets/css'), { recursive: true });
+await mkdir(join(out, 'assets/js'), { recursive: true });
+await cp(join(root, 'src/assets/images'), join(out, 'assets/images'), { recursive: true });
+await cp(join(root, 'src/assets/fonts'), join(out, 'assets/fonts'), { recursive: true });
+await cp(join(root, 'src/site.js'), join(out, 'assets/js/site.js'));
+await cp(join(root, 'node_modules/lenis/dist/lenis.min.js'), join(out, 'assets/js/lenis.min.js'));
+await cp(join(root, 'node_modules/lenis/dist/lenis.css'), join(out, 'assets/css/lenis.css'));
+
+for (const [route, html] of pages) {
+  const target = route === '/' ? join(out, 'index.html') : join(out, route.slice(1), 'index.html');
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, html);
+}
+await writeFile(join(out, '404.html'), notFound);
+await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
+await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${domain}${route}</loc><lastmod>2026-10-16</lastmod></url>`).join('')}</urlset>\n`);
+
+console.log(`Generated ${pages.size + 1} HTML pages in ${out}`);

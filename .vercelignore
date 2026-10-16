@@ -1,0 +1,12 @@
+.git
+.github
+.aws
+.env
+.env.*
+dist
+node_modules
+references
+tests
+*.HEIC
+*.PNG
+*.pdf

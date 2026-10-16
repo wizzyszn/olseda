@@ -1,0 +1,413 @@
+# Olseda Events Website - Static HTML, Tailwind CSS and JavaScript Build
+
+**Client:** Olseda Events  
+**Production domain:** `https://olsedaevents.co.uk/`  
+**Staging domain:** To be created on the selected host  
+**Delivery:** Static semantic HTML, locally compiled Tailwind CSS and vanilla JavaScript  
+**Build output:** `dist/site/`  
+**Specification status:** Static transition complete and locally verified on 2026-10-16; client content, form-provider configuration and production launch gates remain open
+
+This file is the single source of truth for the build. A newer explicit instruction from the project owner overrides this document and must be incorporated into it and recorded in the decision log.
+
+## 1. Project Goal
+
+Build a beautiful, modern, high-performance website that positions Olseda Events as a UK-wide event and hospitality provider and converts qualified visitors into enquiries or phone calls.
+
+The site must:
+
+- Communicate four services clearly: Event Decoration, Private Catering, Drinks Services, and Kids' Experiences.
+- Make `Plan your event` the primary conversion action and `Call +44 7523 288220` the immediate alternative.
+- Establish a strong organic-search foundation with useful service pages, portfolio evidence, internal linking, structured data, and technically sound static HTML output.
+- Use real client work and verified client proof. Do not invent claims, prices, awards, locations, testimonials, venues, dates, or response times.
+- Be maintainable without a proprietary page builder.
+
+## 2. Approved Source Material
+
+Treat these files as read-only source material:
+
+- `Eventsbyolseda Brand Style Guidlines.pdf` - brand identity, service description, logo usage, palette, typography, phone, and email.
+- `IMG_5615.HEIC`, `IMG_5858.HEIC`, `IMG_5858 (1).HEIC`, `IMG_6371.PNG`, `IMG_6374.PNG`, and `IMG_6375.PNG` - client event photography.
+- `references/design/olseda-home-hero.png` - approved header and hero direction.
+- `references/design/olseda-services-portfolio.png` - approved services and portfolio direction.
+- `references/design/olseda-enquiry-footer.png` - approved enquiry form and footer direction.
+- `https://tastehaven.co.uk/` - inspiration for immersive hospitality photography, service-led content, and detailed enquiries; it is not a pixel-perfect target.
+- `https://olsedaevents.co.uk/` and the client's Google Business Profile - legacy URL, contact, review, and locality sources once access is available.
+
+Conflict order:
+
+1. This specification and recorded owner decisions.
+2. Verified client content, contact information, and URL-preservation inventory.
+3. Approved Olseda design concepts.
+4. Brand guideline.
+5. Taste Haven and other inspiration.
+6. Legacy site content.
+
+Never publish an unverified statement merely because it appears in a reference.
+
+## 3. Brand, Audience, and Positioning
+
+### Public identity
+
+- Use **Olseda Events** in page headings, body copy, SEO titles, metadata, and structured data.
+- Retain the supplied `EVENTSBYOLSEDA` logo artwork until the client provides an updated vector mark.
+- Brand promise: `Creating beautiful moments, one celebration at a time.`
+- Core positioning: one team bringing styling, food, drinks, and children's experiences together for celebrations across the UK.
+
+### Primary audiences
+
+- Couples and families planning weddings, birthdays, children's parties, and private celebrations.
+- Organisations planning corporate events and staff or client occasions.
+- Visitors who value a coordinated service, elegant presentation, and a tailored proposal rather than fixed online packages.
+
+### Voice
+
+Warm, composed, celebratory, and specific. Prefer plain UK English, short sentences, and useful detail. Avoid generic luxury language, exaggerated superlatives, and unsupported claims.
+
+## 4. Information Architecture
+
+Create these canonical public routes:
+
+- `/` - Home
+- `/about/` - About Olseda Events
+- `/services/` - Services overview
+- `/services/event-decoration/`
+- `/services/private-catering/`
+- `/services/drinks-services/`
+- `/services/kids-experiences/`
+- `/portfolio/` - Case-study archive
+- `/portfolio/{event-slug}/` - Individual event case study
+- `/how-it-works/` - Enquiry and delivery process
+- `/reviews/` - Curated Google review excerpts
+- `/faq/`
+- `/book-your-event/` - Full enquiry page
+- `/privacy-policy/`
+- `/cookie-policy/`
+
+Do not create packages, pricing, venue, county, city, or event-type landing pages until approved source content justifies them. Do not create thin location doorway pages.
+
+### Navigation
+
+Desktop and mobile navigation:
+
+- Home
+- Services
+- Portfolio
+- About
+- Contact
+- Primary CTA: `Plan your event`
+
+The primary CTA links to `/book-your-event/`. `Contact` may anchor to the enquiry section on the current page or link to `/book-your-event/` depending on context. Use `aria-current="page"` for the active page.
+
+## 5. Page Requirements
+
+### Home
+
+Use this order:
+
+1. Quiet header with supplied logo, essential navigation, and one black `Plan your event` button with gold text.
+2. Image-led hero with H1 `Beautiful moments, thoughtfully created.`
+3. Supporting copy: `Event styling, catering, drinks and kids' experiences for celebrations across the UK.`
+4. Primary `Plan your event` and secondary `Call +44 7523 288220` actions.
+5. Four-service overview headed `One team, every detail.`
+6. Featured case studies headed `Recent celebrations`.
+7. Four-step process headed `From idea to celebration.`
+8. Curated review excerpts headed `Kind words from our clients`.
+9. FAQ preview.
+10. Full enquiry section headed `Tell us about your event.`
+11. Black footer with contact, navigation, social links, and legal links.
+
+### Service pages
+
+Each service page must contain:
+
+- Unique H1 and search-focused introduction.
+- Clear explanation of what the service covers.
+- Client-approved deliverables or options.
+- Relevant original photography.
+- Related portfolio case studies.
+- Service-specific FAQs based on real client answers.
+- Links to related services where combining services helps the visitor.
+- `Plan your event` and click-to-call actions.
+
+Do not duplicate paragraphs across service pages.
+
+### Portfolio
+
+Use individual case studies rather than a context-free image gallery. Each published case study requires:
+
+- Event title, event type, general location, and services provided.
+- A short client brief or goal.
+- Description of Olseda's work and decisions.
+- A result section without fabricated performance claims.
+- Optimised image gallery with contextual alternative text.
+- Links to relevant service pages and the enquiry form.
+
+### Reviews
+
+Publish at least six client-approved excerpts from the Google Business Profile. Include the approved reviewer display name, source label, and a link to the full Google profile. Do not use a live review widget or output `AggregateRating` markup for self-serving reviews.
+
+## 6. Design System
+
+### Colour tokens
+
+- `base`: `#FFFFFF`
+- `contrast`: `#000000`
+- `gold`: `#D2B162`
+- `gold-dark`: a darker derived gold used only where needed to meet WCAG contrast
+- `muted`: a neutral dark grey selected during implementation for secondary text with AA contrast
+- `error`: an accessible dark red for validation messages
+- `success`: an accessible dark green for confirmation messages
+
+Keep primary page backgrounds true white. Do not substitute cream, beige, ivory, or warm grey. Use black for normal text. Use gold for borders, rules, emphasis, and controls; do not use small gold text on white.
+
+Primary CTAs use a black background with gold text. On black sections, add a fine gold border so the control remains distinct; hovering fills the button with gold and changes the text to black.
+
+### Typography
+
+- Display: self-hosted Cormorant Garamond, weights 400 and 500.
+- Body/UI: self-hosted Manrope, weights 400, 500, and 600.
+- Use compact display-heading line height, readable body line length, and deliberately sized form/control typography.
+- Use fluid `clamp()` scales with moderate mobile sizes. Do not reproduce oversized headings that clip or dominate small screens.
+
+### Layout and components
+
+- Mobile-first 12-column desktop system with consistent content and wide-media widths.
+- Generous whitespace, fine gold rules, open section layouts, and varied image-to-copy rhythm.
+- Square or subtly rounded media frames; minimal shadows.
+- No default bento grids, nested cards, decorative badges, pills, fake stats, or icon rows.
+- Use a restrained edge gradient on image-led heroes where required for readable white type.
+- Buttons, links, inputs, checkbox groups, accordion rows, navigation, and media frames must use shared variants.
+- Motion must be restrained, progressive, and disabled under `prefers-reduced-motion`.
+- Use locally bundled Lenis for smooth wheel and anchor scrolling; preserve native touch scrolling. Use section reveals, subtle hero parallax, scroll progress, and small control feedback as progressive enhancements.
+
+## 7. Static Architecture
+
+- `scripts/build-static.mjs` owns reusable page components, approved routes, metadata and static HTML generation.
+- `src/styles.css` imports Tailwind CSS v4, declares the brand tokens and holds the small shared component layer.
+- `src/site.js` provides progressive mobile navigation and enquiry-form behaviour without a framework.
+- `src/assets/` contains the self-hosted fonts and approved photography required by the build.
+- `dist/site/` is the complete deployment root. It contains only static HTML, CSS, JavaScript, fonts, images, `robots.txt`, `sitemap.xml` and the custom 404 page.
+- `tests/static-crawl.mjs` verifies generated pages, metadata, headings, alt text and internal links.
+- `tests/static-e2e.mjs` verifies rendered desktop/mobile behaviour, form submission and overflow in Chromium.
+
+Tailwind must be compiled locally; do not load it from a CDN in production. The deployed site consists only of static HTML, CSS, JavaScript, fonts and images.
+
+## 8. Enquiry and Phone Conversion
+
+### Contact details
+
+- Display phone: `+44 7523 288220`
+- Phone URI: `tel:+447523288220`
+- Display and recipient email: `info@olsedaevents.co.uk`
+
+Show click-to-call access in the hero, enquiry section, booking page, mobile header treatment, and footer without crowding the primary navigation.
+
+### Form contract
+
+Required fields:
+
+- `full_name`
+- `email`
+- `phone`
+- `event_type`
+- `event_date`
+- `venue_or_postcode`
+- `estimated_guest_count`
+- `services[]` with at least one selected service
+- `event_details`
+- `privacy_consent`
+
+Optional field:
+
+- `estimated_budget` as free text until the client approves budget bands
+
+Event-type options:
+
+- Wedding
+- Birthday
+- Children's party
+- Private celebration
+- Corporate event
+- Other
+
+Service options:
+
+- Event Decoration
+- Private Catering
+- Drinks Services
+- Kids' Experiences
+
+Submit label: `Send my enquiry`.
+
+Provide persistent labels, required indicators, accessible descriptions, inline errors associated with fields, focus management after submission, a non-ambiguous success state, and preservation of non-sensitive values after validation failure.
+
+### Processing and privacy
+
+- The production form uses a configurable static-form or serverless endpoint that accepts `multipart/form-data` and returns a normal success status.
+- Until that endpoint is configured, the form provides a functional `mailto:` fallback containing the completed enquiry.
+- Validate required fields and at least one selected service in the browser, then repeat validation, sanitisation, spam protection and rate limiting at the selected endpoint.
+- Set the verified site inbox as sender and the visitor email as `Reply-To` when the provider permits it.
+- Do not commit API keys, personal data or submitted content.
+- Do not add CAPTCHA unless measured spam shows lighter controls are insufficient.
+- The client must approve the selected form processor, final privacy wording and retention policy before launch.
+
+## 9. SEO Requirements
+
+### Search architecture
+
+- Create a keyword-to-page map before writing final copy so one primary page owns each core intent.
+- Target UK-wide service intent through complete service pages, portfolio evidence, and useful FAQs.
+- Use the verified Google Business Profile town/region consistently while keeping the street address private.
+- Do not guess a locality or publish thin location pages.
+- Use descriptive anchors between services, case studies, FAQs, and the booking page.
+
+### Technical SEO
+
+- Generate titles, descriptions, canonicals, Open Graph metadata, schema, `robots.txt` and the XML sitemap during the static build.
+- Keep exactly one indexable canonical URL for each item of content.
+- Add `LocalBusiness` with UK `serviceArea`, `Service`, and `BreadcrumbList` graph pieces where the visible page supports them.
+- Add `FAQPage` structured data only when its questions and answers exactly match visible content.
+- Do not add review stars or unsupported structured-data claims.
+- Use one H1 per page, logical headings, descriptive link text, crawlable pagination, useful 404/search/no-results states, and canonical trailing-slash behaviour.
+- Verify Open Graph images, favicons, robots directives, sitemap contents, and social sharing before launch.
+
+### Legacy URLs
+
+The current domain was unavailable during discovery, so do not assume it has no valuable URLs. Before launch, build a URL inventory from:
+
+- Existing CMS export, hosting backup or static page inventory.
+- Existing XML sitemap and robots file.
+- Google Search Console pages and backlinks.
+- Hosting access logs where available.
+- An external crawl after the current site becomes reachable.
+
+Every previously indexable URL must resolve to retained content or a deliberate 301 redirect to the closest relevant replacement. Avoid redirecting unrelated URLs to the homepage.
+
+## 10. Content and Media Gate
+
+Before content freeze, obtain:
+
+- At least three complete, named event case studies.
+- At least six approved Google review excerpts and attribution format.
+- At least twenty strong original photographs spanning the four services.
+- Verified Google Business Profile town/region and profile link.
+- Approved social profile URLs.
+- Approved About story and founder/team information.
+- Client answers for service-specific and general FAQs.
+- Approved privacy wording and mailbox retention policy.
+
+For all media:
+
+- Preserve originals outside generated variants.
+- Correct orientation, crop intentionally, and remove duplicates or weak frames.
+- Export responsive AVIF/WebP with a JPEG fallback where required.
+- Use meaningful filenames, width/height attributes, `srcset`, and `sizes`.
+- Preload only the final LCP image; lazy-load below-the-fold media.
+- Write contextual alt text. Use empty alt for decorative images.
+
+## 11. Accessibility, Performance, and Security
+
+### Accessibility
+
+Target WCAG 2.2 AA:
+
+- Landmarks, skip link, logical headings, keyboard-operable navigation, current-page state, and visible focus.
+- Minimum 44px interactive targets.
+- Accessible mobile menu, accordion, validation summary, labels, errors, and success message.
+- Colour contrast that does not rely on gold on white or colour alone.
+- Reduced-motion support and no autoplaying distracting media.
+
+### Performance
+
+Target representative mobile results:
+
+- Lighthouse Performance: 90 or higher.
+- Lighthouse Accessibility, Best Practices, and SEO: 90 or higher.
+- LCP below 2.5 seconds.
+- CLS below 0.1.
+- INP below 200 milliseconds.
+
+Use self-hosted subset fonts, minimal font weights, responsive images, no render-blocking third-party scripts, deferred progressive JavaScript and minified Tailwind output.
+
+### Security
+
+- Escape generated output and sanitise all data received by the selected form endpoint.
+- Keep build dependencies current and commit the lockfile.
+- Store secrets only in server configuration.
+- Keep staging blocked from indexing and protected from casual access.
+- Avoid unnecessary third-party scripts and overlapping SEO, form, analytics or schema systems.
+
+## 12. Delivery Sequence
+
+1. **Discovery:** recover current site content and URL inventory; verify contact, locality, social, review, and privacy inputs.
+2. **Content model:** configure static pages, service data, URL slugs, redirect map, and keyword map.
+3. **Design system:** encode the approved palette, typography, spacing, widths, components, and image treatment in Tailwind tokens and shared component classes.
+4. **Foundation:** build the HTML generator, header, footer, shared sections, metadata, sitemap and progressive JavaScript.
+5. **Core pages:** implement Home, Services, four service pages, Portfolio, About, How It Works, Reviews, FAQ, and Book Your Event.
+6. **Conversion:** connect the static form endpoint, server-side validation, spam controls, click-to-call paths, privacy consent, and success/failure states.
+7. **Content:** optimise and import approved images, case studies, reviews, FAQs, and service copy.
+8. **SEO and migration:** generate metadata, schema, sitemap and canonicals, then configure redirects at the selected host.
+9. **QA:** run visual fidelity, responsive, functional, accessibility, performance, SEO, security, static crawl and content checks.
+10. **Launch:** back up production, verify rollback, perform the approved cutover, test production, submit sitemap, and monitor.
+
+## 13. Acceptance Tests
+
+### Visual and responsive
+
+- Compare desktop implementation screenshots directly with all three approved concepts.
+- Verify hero balance, exact above-the-fold copy, palette, typography, image treatment, controls, spacing, service layout, form, and footer.
+- Test 390px mobile, tablet, small laptop, and 1440px desktop without clipping, overflow, accidental wrapping, or poor image crops.
+
+### Functional
+
+- Test desktop and mobile navigation with mouse, touch, and keyboard.
+- Test every primary and secondary CTA on every template.
+- Test all enquiry fields, invalid formats, missing consent, missing services, success, endpoint failure and the email-app fallback.
+- Verify production form delivery to `info@olsedaevents.co.uk`, safe formatting and visitor `Reply-To` after selecting the form provider.
+- Test click-to-call links on supported mobile devices.
+- Test portfolio, service routes, the custom 404 page and future case-study routes as they are added.
+
+### Accessibility and quality
+
+- Complete keyboard-only testing and automated accessibility checks.
+- Verify focus order, skip link, mobile-menu focus containment, accordion semantics, form announcement, headings, landmarks, alt text, and reduced motion.
+- Run the static crawl, generated-file checks, Tailwind build and browser console checks.
+- Verify the deployment ZIP contains only the contents intended for the public document root.
+
+### SEO and launch
+
+- Crawl staging and verify status codes, canonicals, title/H1 uniqueness, metadata, indexability, internal links, sitemap, breadcrumbs, schema, images, and redirect targets.
+- Validate structured data without errors and confirm visible copy matches marked-up content.
+- Keep staging `noindex`; remove production indexing blocks only at cutover.
+- Verify Search Console ownership and submit the production sitemap.
+- Review forms, redirects, indexing, Core Web Vitals, crawl errors, and 404s immediately after launch and again after 24 hours, 7 days, and 28 days.
+
+## 14. Launch Assumptions and Exclusions
+
+- Launch uses a qualified enquiry form and click-to-call. It does not include calendar scheduling, real-time availability, deposits, checkout, or online payments.
+- Olseda Events serves customers across the UK and is presented as a service-area business. Only its verified base town/region is public.
+- Packages and prices remain unpublished until the client supplies approved figures.
+- Reviews are curated and approved manually; there is no live Google review widget.
+- The website has no application database and does not store enquiry contents itself.
+- Search Console verification is required. GA4 remains disabled until the client supplies a measurement ID and approves the required consent implementation.
+- Production must not be changed until staging approval, backup, redirect map, form-delivery test, privacy approval, and rollback steps are complete.
+
+## 15. Decision Log
+
+| Date | Decision |
+| --- | --- |
+| 2026-10-15 | Public-facing name is `Olseda Events`; retain the supplied Eventsbyolseda logo artwork until a revised vector is provided. |
+| 2026-10-15 | Use the approved image-led editorial white/black/gold visual direction shown in `references/design/`. |
+| 2026-10-16 | Use `#FFFFFF`, `#000000`, and `#D2B162`; Cormorant Garamond display type; self-hosted Manrope body/UI type. |
+| 2026-10-15 | Target customers across the UK without thin location landing pages. Show only the verified Google profile town/region. |
+| 2026-10-15 | Launch with a service-led information architecture, four dedicated service pages, case-study portfolio, reviews, FAQ, and booking page. |
+| 2026-10-15 | Conversion path is a qualified enquiry form plus click-to-call, using `+44 7523 288220` and `info@olsedaevents.co.uk`. |
+| 2026-10-15 | Use curated client-approved Google review excerpts rather than a live review widget. |
+| 2026-10-15 | Require at least 3 case studies, 6 approved reviews, and 20 strong original images before content freeze. |
+| 2026-10-15 | Refined the visual system after client review: reduced display type, tightened spacing, removed decorative arrow icons, rebuilt the service and process layouts, aligned the hero, grouped the enquiry form, and simplified the footer. |
+| 2026-10-15 | Rebuilt the homepage hero around a shorter landscape crop, top-aligned editorial copy, compact service cues, and a tighter mobile CTA layout so the main offer and photography read together in the first viewport. |
+| 2026-10-15 | Reduced the horizontal page margins by widening the shared containers and tightening the side gutter across desktop and mobile layouts. |
+| 2026-10-16 | Adopted pre-rendered semantic HTML, locally compiled Tailwind CSS and vanilla JavaScript. The complete deployable site is generated in `dist/site/`. |
+| 2026-10-16 | Replaced the prior layout with a full-width photographic home hero, alternating editorial service stories, image-led inner-page headers, and an asymmetric portfolio. |
+| 2026-10-16 | Added a local Lenis bundle and a reduced-motion-aware interaction system: anchor scrolling, section reveals, hero parallax, page progress, mobile-menu motion, and button/form feedback. |
+| 2026-10-16 | Removed the Journal route and navigation item. Primary CTAs now use black with gold text, with a gold outline on dark sections. |
