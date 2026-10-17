@@ -8,4 +8,5 @@ node_modules/
 dist/
 .vercel/
 .aws
+src/assets/private-catering/
 

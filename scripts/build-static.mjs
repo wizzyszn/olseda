@@ -31,15 +31,15 @@ function header(path) {
   return `
   <a href="#main-content" class="sr-only z-[100] bg-black px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
   <header class="relative z-50 border-b border-line bg-white">
-    <div class="shell grid min-h-[88px] grid-cols-[210px_1fr_auto] items-center gap-10 max-md:min-h-[72px] max-md:grid-cols-[165px_1fr]">
-      <a href="/" aria-label="Olseda Events home"><img class="w-[205px] max-md:w-[158px]" src="/assets/images/olseda-logo.webp" width="780" height="380" alt="EventsbyOlseda"></a>
-      <nav aria-label="Primary navigation" class="flex items-center justify-center gap-7 max-md:hidden">${links}</nav>
-      <a href="/book-your-event/" class="button-primary min-w-36 max-md:hidden">Plan your event</a>
-      <button data-menu-button type="button" class="menu-toggle ml-auto grid size-11 place-items-center md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+    <div class="shell grid min-h-[88px] lg:grid-cols-[210px_1fr_auto] items-center gap-10 max-lg:min-h-[72px] max-lg:grid-cols-[165px_1fr]">
+      <a href="/" aria-label="Olseda Events home"><img class="w-[205px] max-lg:w-[158px]" src="/assets/images/olseda-logo.webp" width="780" height="380" alt="EventsbyOlseda"></a>
+      <nav aria-label="Primary navigation" class="flex items-center justify-center gap-7 max-lg:hidden">${links}</nav>
+      <a href="/book-your-event/" class="button-primary min-w-36 max-lg:hidden">Plan your event</a>
+      <button data-menu-button type="button" class="menu-toggle ml-auto grid size-11 place-items-center lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
-    <div id="mobile-menu" data-mobile-menu hidden class="fixed inset-x-0 top-[73px] h-[calc(100dvh-73px)] border-t border-line bg-white px-6 py-8 md:hidden">
+    <div id="mobile-menu" data-mobile-menu hidden class="fixed inset-x-0 top-[73px] h-[calc(100dvh-73px)] border-t border-line bg-white px-6 py-8 lg:hidden">
       <nav aria-label="Mobile navigation" class="grid">${links}</nav>
       <a href="/book-your-event/" class="button-primary mt-8 w-full">Plan your event</a>
       <a href="tel:${phoneHref}" class="button-secondary mt-3 w-full">Call ${phoneDisplay}</a>
@@ -88,14 +88,17 @@ ${footer()}
 }
 
 const pageHero = (kicker, title, intro) => {
-  const image = /catering/i.test(kicker) ? 'private-catering.webp' : /kid/i.test(kicker) ? 'kids-experiences.webp' : /about|review/i.test(kicker) ? 'about-olseda.webp' : 'hero-table-wide.webp';
+  const isCatering = /catering/i.test(kicker);
+  const image = isCatering ? 'private-catering-hero-v2.webp' : /kid/i.test(kicker) ? 'kids-experiences.webp' : /about|review/i.test(kicker) ? 'about-olseda.webp' : 'hero-table-wide.webp';
+  const imageAlt = isCatering ? 'A beautifully presented private catering table with Nigerian dishes, pastries and individual meals' : 'Olseda Events celebration detail';
+  const [imageWidth, imageHeight] = isCatering ? [2000, 1292] : [1672, 941];
   if (kicker === 'Privacy') return `<section class="page-hero page-hero-plain"><div class="shell"><div class="page-hero-copy"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p></div></div></section>`;
-  return `<section class="page-hero page-hero-image"><div class="page-hero-copy" data-reveal><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p><a class="text-link mt-7" href="${kicker === 'Start your enquiry' ? '#enquire' : '/book-your-event/'}">Start an enquiry</a></div><figure class="page-hero-media" data-reveal><img src="/assets/images/${image}" alt="Olseda Events celebration detail" width="1672" height="941"></figure></section>`;
+  return `<section class="page-hero page-hero-image"><div class="page-hero-copy" data-reveal><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p><a class="text-link mt-7" href="${kicker === 'Start your enquiry' ? '#enquire' : '/book-your-event/'}">Start an enquiry</a></div><figure class="page-hero-media" data-reveal><img src="/assets/images/${image}" alt="${imageAlt}" width="${imageWidth}" height="${imageHeight}"></figure></section>`;
 };
 
 const serviceCards = () => `<div class="service-list">
   ${serviceCard('01', 'event-table.webp', 'Blue napkins and gold table details styled for an event', 'Event Decoration', 'Creative, customised styling that brings your occasion to life.', '/services/event-decoration/')}
-  ${serviceCard('02', 'private-catering.webp', 'Freshly prepared event meals arranged for service', 'Private Catering', 'Personalised food service planned around your guests and event.', '/services/private-catering/')}
+  ${serviceCard('02', 'private-catering-hero-v2.webp', 'A beautifully presented private catering table with Nigerian dishes, pastries and individual meals', 'Private Catering', 'Personalised food service planned around your guests and event.', '/services/private-catering/')}
   ${serviceCard('03', 'event-table.webp', 'Glassware arranged as part of an event table setting', 'Drinks Services', 'Refreshments and drink arrangements to complement the occasion.', '/services/drinks-services/')}
   ${serviceCard('04', 'kids-experiences.webp', "Colourful party bags prepared for a children's celebration", "Kids' Experiences", "Engaging details created to make children's celebrations feel special.", '/services/kids-experiences/')}
 </div>`;
@@ -146,11 +149,48 @@ function enquiryForm() {
   </form>`;
 }
 
+const privateCateringImages = [
+  ['celebration-feast.webp', 'A generous celebration feast with rice, seafood, meats, plantain and puff-puff', 1800, 2400, 'portrait'],
+  ['savoury-pastries.webp', 'Freshly baked golden savoury pastries arranged on serving platters', 1600, 906, 'wide'],
+  ['event-meal-trays.webp', 'Individual event meal trays filled with rice, plantain and meat', 1274, 1234, 'square'],
+  ['curry-platter.webp', 'Richly seasoned curry served in a white sharing dish', 1560, 1008, 'landscape'],
+  ['celebration-hamper.webp', 'A complete catered celebration hamper with hot food, fruit, pastries and drinks', 1800, 2400, 'portrait'],
+  ['assorted-meats.webp', 'A vibrant platter of assorted meats and greens', 1312, 1402, 'portrait-short'],
+  ['stewed-speciality.webp', 'A freshly prepared traditional speciality with greens and a rich sauce', 1328, 1184, 'square'],
+  ['grilled-skewers.webp', 'Grilled meat and pepper skewers prepared for an event', 941, 1672, 'portrait-short'],
+];
+
+function privateCateringGallery() {
+  const items = privateCateringImages.map(([src, alt, width, height, shape], index) => `
+    <button class="catering-gallery-item catering-gallery-item--${shape}" type="button" data-gallery-item data-gallery-index="${index}" aria-label="View image ${index + 1} of ${privateCateringImages.length}: ${alt}">
+      <img src="/assets/images/private-catering/${src}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async">
+      <span aria-hidden="true">View</span>
+    </button>`).join('');
+
+  return `<section class="section bg-soft" aria-labelledby="catering-gallery-title">
+    <div class="shell">
+      <div class="mb-10 grid items-end gap-6 md:mb-14 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
+        <div><p class="kicker">From our kitchen</p><h2 id="catering-gallery-title" class="section-title mt-4">Made to be shared.</h2></div>
+        <p class="max-w-2xl leading-8 text-muted">A closer look at generous celebration trays, individual event meals, savoury bites and freshly prepared favourites from recent catering work.</p>
+      </div>
+      <div class="catering-gallery" data-gallery>${items}</div>
+    </div>
+    <dialog class="gallery-lightbox" data-gallery-dialog aria-label="Private catering gallery">
+      <div class="gallery-lightbox-frame">
+        <button class="gallery-lightbox-close" type="button" data-gallery-close aria-label="Close gallery">×</button>
+        <button class="gallery-lightbox-nav gallery-lightbox-prev" type="button" data-gallery-prev aria-label="Previous image">←</button>
+        <figure><img data-gallery-image src="" alt=""><figcaption data-gallery-caption></figcaption></figure>
+        <button class="gallery-lightbox-nav gallery-lightbox-next" type="button" data-gallery-next aria-label="Next image">→</button>
+      </div>
+    </dialog>
+  </section>`;
+}
+
 const home = page({ path: '/', title: 'Event Styling, Catering and Experiences Across the UK', description: "Thoughtful event decoration, private catering, drinks services and kids' experiences for celebrations across the UK.", body: `
   <section class="relative min-h-[690px] overflow-hidden bg-black text-white lg:min-h-[760px]">
     <img data-parallax class="hero-image absolute inset-0 h-full w-full object-cover object-center" src="/assets/images/hero-table-wide.webp" alt="An elegant blue, white and gold table setting prepared for an Olseda event" width="1672" height="941" fetchpriority="high">
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.74)_0%,rgba(0,0,0,0.52)_42%,rgba(0,0,0,0.05)_78%)]"></div>
-    <div class="shell relative flex min-h-[690px] items-end pb-20 pt-20 lg:min-h-[760px] lg:items-center lg:pb-12 lg:pt-12"><div class="home-hero-content max-w-[860px]"><p class="mb-5 text-[0.67rem] font-bold uppercase tracking-[0.25em] text-gold">Olseda Events · United Kingdom</p><h1 class="display-title max-w-[17ch]">Beautiful moments,<br class="hidden lg:block"> thoughtfully created.</h1><p class="mt-7 max-w-lg text-sm leading-7 text-white/90 sm:text-base">Event styling, catering, drinks and kids' experiences for celebrations across the UK.</p><div class="mt-9 grid max-w-[420px] grid-cols-1 gap-3 sm:flex sm:max-w-none"><a class="button-primary" href="/book-your-event/">Plan your event</a><a class="button-secondary text-white" href="tel:${phoneHref}">Call ${phoneDisplay}</a></div></div></div>
+    <div class="shell relative flex min-h-[690px] items-end pb-20 pt-20 lg:min-h-[760px] lg:items-center lg:pb-12 lg:pt-12"><div class="home-hero-content max-w-[860px] max-md:mx-auto max-md:text-center max-md:[text-wrap:pretty]"><p class="mb-5 text-[0.67rem] font-bold uppercase tracking-[0.25em] text-gold">Olseda Events · United Kingdom</p><h1 class="display-title max-w-[17ch] max-md:mx-auto max-md:[text-wrap:pretty]">Beautiful moments,<br class="hidden lg:block"> thoughtfully created.</h1><p class="mt-7 max-w-lg text-sm leading-7 text-white/90 sm:text-base max-md:mx-auto max-md:max-w-[24ch]">Event styling, catering, drinks and kids' experiences for celebrations across the UK.</p><div class="mt-9 grid max-w-[420px] grid-cols-1 gap-3 sm:flex sm:max-w-none max-md:mx-auto max-md:max-w-[280px] max-md:text-start"><a class="button-primary" href="/book-your-event/">Plan your event</a><a class="button-secondary text-white" href="tel:${phoneHref}">Call ${phoneDisplay}</a></div></div></div>
     <a href="#services" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-3xl font-extralight text-white" aria-label="Explore services">↓</a>
   </section>
   <section id="services" class="section"><div class="shell"><div class="mb-16 grid items-end gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20"><div><p class="kicker">What we do</p><h2 class="section-title mt-4 max-w-[9ch]">One team, every detail.</h2></div><p class="max-w-2xl leading-8 text-muted">From the first idea to the final guest, we bring styling, flavour and thoughtful experiences together. Choose one service or ask us to coordinate several parts of your celebration.</p></div>${serviceCards()}</div></section>
@@ -172,7 +212,8 @@ pages.set('/services/', page({ path:'/services/', title:'Event Services', descri
 
 for (const [path, data] of Object.entries(serviceData)) {
   const [kicker,title,intro,image,alt,subKicker,subTitle,copy,items,cta] = data;
-  pages.set(path, page({ path, title: `${kicker} Services`, description: intro, body:`${pageHero(kicker,title,intro)}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[520px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/${image}" alt="${alt}" width="900" height="1100"></figure><div><p class="kicker">${subKicker}</p><h2 class="section-title mt-3">${subTitle}</h2><p class="mt-6 leading-8 text-muted">${copy}</p><ul class="mt-6 divide-y divide-line border-y border-line text-sm">${items.map(i=>`<li class="py-3">${i}</li>`).join('')}</ul><a class="button-primary mt-8" href="/book-your-event/">${cta}</a></div></div></section>${enquirySection()}` }));
+  const gallery = path === '/services/private-catering/' ? privateCateringGallery() : '';
+  pages.set(path, page({ path, title: `${kicker} Services`, description: intro, body:`${pageHero(kicker,title,intro)}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[520px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/${image}" alt="${alt}" width="900" height="1100"></figure><div><p class="kicker">${subKicker}</p><h2 class="section-title mt-3">${subTitle}</h2><p class="mt-6 leading-8 text-muted">${copy}</p><ul class="mt-6 divide-y divide-line border-y border-line text-sm">${items.map(i=>`<li class="py-3">${i}</li>`).join('')}</ul><a class="button-primary mt-8" href="/book-your-event/">${cta}</a></div></div></section>${gallery}${enquirySection()}` }));
 }
 
 pages.set('/about/', page({ path:'/about/', title:'About Olseda Events', description:'Meet Olseda Events, bringing event styling, hospitality and thoughtful experiences together for celebrations across the UK.', body:`${pageHero('About Olseda Events','Celebrations shaped with care.','We bring thoughtful planning, inviting spaces, refreshments and enjoyable experiences together for occasions across the UK.')}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[560px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/about-olseda.webp" alt="An Olseda event stylist arranging white floral decorations" width="900" height="1158"></figure><div><p class="kicker">Our approach</p><h2 class="section-title mt-3">Personal details. One coordinated experience.</h2><p class="mt-6 leading-8 text-muted">Olseda Events is a creative event and hospitality brand specialising in event decoration, drinks services, private catering and kids' experiences.</p><p class="mt-4 leading-8 text-muted">From intimate gatherings and private parties to birthdays, weddings, corporate events and children's celebrations, every enquiry begins with the occasion you want to create.</p><a class="button-primary mt-8" href="/book-your-event/">Tell us about your event</a></div></div></section>${processSection()}` }));

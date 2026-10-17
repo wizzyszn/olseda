@@ -411,3 +411,5 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-16 | Replaced the prior layout with a full-width photographic home hero, alternating editorial service stories, image-led inner-page headers, and an asymmetric portfolio. |
 | 2026-10-16 | Added a local Lenis bundle and a reduced-motion-aware interaction system: anchor scrolling, section reveals, hero parallax, page progress, mobile-menu motion, and button/form feedback. |
 | 2026-10-16 | Removed the Journal route and navigation item. Primary CTAs now use black with gold text, with a gold outline on dark sections. |
+| 2026-10-16 | Centered the home-hero copy (kicker, H1, intro, CTAs) on mobile below 768px; kept the left-aligned editorial hero from 768px up. Determined H1/intro max-widths so lines balance without overflowing on 320–430px screens. |
+| 2026-10-16 | Moved the desktop three-column header layout from the `md` to the `lg` breakpoint so tablet widths (768–1023px) use the compact logo-plus-menu-toggle header; fixed the right-edge CTA clipping and horizontal page overflow there. Extended the E2E mobile overflow sweep to 320–1440px. |

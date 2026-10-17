@@ -48,6 +48,41 @@ try {
 
   await page.goto(`${baseUrl}/services/`, { waitUntil: 'networkidle' });
   await page.screenshot({ path: '/tmp/olseda-services-desktop-viewport.png' });
+  const privateCateringCard = page.locator('.service-card').filter({ hasText: 'Private Catering' });
+  assert.match(await privateCateringCard.locator('img').getAttribute('src'), /private-catering-hero-v2\.webp$/);
+  await privateCateringCard.scrollIntoViewIfNeeded();
+  await privateCateringCard.locator('img').waitFor({ state: 'visible' });
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: '/tmp/olseda-services-private-catering-card.png' });
+
+  await page.goto(`${baseUrl}/services/private-catering/`, { waitUntil: 'networkidle' });
+  await page.getByRole('heading', { level: 2, name: 'Made to be shared.' }).waitFor();
+  const cateringHero = page.locator('.page-hero-media img');
+  assert.match(await cateringHero.getAttribute('src'), /private-catering-hero-v2\.webp$/);
+  assert.equal(await cateringHero.evaluate((image) => image.naturalWidth), 2000);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: '/tmp/olseda-private-catering-hero-desktop.png' });
+  assert.equal(await page.locator('[data-gallery-item]').count(), 8);
+  const firstGalleryImage = page.locator('[data-gallery-item]').first();
+  await firstGalleryImage.click();
+  const lightbox = page.locator('[data-gallery-dialog]');
+  await lightbox.waitFor({ state: 'visible' });
+  assert.match(await lightbox.locator('[data-gallery-caption]').innerText(), /1 of 8/);
+  await page.screenshot({ path: '/tmp/olseda-private-catering-lightbox.png' });
+  await lightbox.locator('[data-gallery-next]').click();
+  assert.match(await lightbox.locator('[data-gallery-caption]').innerText(), /2 of 8/);
+  await page.keyboard.press('Escape');
+  await lightbox.waitFor({ state: 'hidden' });
+  const cateringHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < cateringHeight; y += 650) {
+    await page.evaluate((position) => window.scrollTo(0, position), y);
+    await page.waitForTimeout(100);
+  }
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-gallery-item] img')].every((image) => image.complete && image.naturalWidth > 0));
+  await page.getByRole('heading', { level: 2, name: 'Made to be shared.' }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: '/tmp/olseda-private-catering-desktop.png' });
 
   await page.goto(`${baseUrl}/book-your-event/`, { waitUntil: 'networkidle' });
   await page.screenshot({ path: '/tmp/olseda-book-desktop-viewport.png' });
@@ -86,6 +121,25 @@ try {
   await mobile.evaluate(() => scrollTo(0, 0));
   await mobile.waitForTimeout(800);
   await mobile.screenshot({ path: '/tmp/olseda-static-mobile.png', fullPage: true });
+
+  await mobile.goto(`${baseUrl}/services/private-catering/`, { waitUntil: 'networkidle' });
+  assert.match(await mobile.locator('.page-hero-media img').getAttribute('src'), /private-catering-hero-v2\.webp$/);
+  await mobile.screenshot({ path: '/tmp/olseda-private-catering-hero-mobile.png' });
+  assert.equal(await mobile.locator('[data-gallery-item]').count(), 8);
+  assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await mobile.locator('[data-gallery-item]').first().scrollIntoViewIfNeeded();
+  await mobile.waitForFunction(() => [...document.querySelectorAll('[data-gallery-item] img')].some((image) => image.complete && image.naturalWidth > 0));
+  await mobile.waitForTimeout(350);
+  await mobile.screenshot({ path: '/tmp/olseda-private-catering-mobile.png' });
+
+  const sweeper = await context.newPage();
+  for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
+    await sweeper.setViewportSize({ width, height: 800 });
+    await sweeper.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    const sweep = await sweeper.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    assert.ok(sweep.document <= sweep.viewport + 1, `Horizontal overflow at ${sweep.viewport}px: document ${sweep.document}px`);
+  }
+  await sweeper.close();
 
   const reduced = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const reducedPage = await reduced.newPage();
