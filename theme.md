@@ -15,7 +15,7 @@ Build a beautiful, modern, high-performance website that positions Olseda Events
 
 The site must:
 
-- Communicate four services clearly: Event Decoration, Private Catering, Drinks Services, and Kids' Experiences.
+- Communicate five services clearly: Event Decoration, Private Catering, Drinks Services, Kids' Experiences, and Event Rentals.
 - Make `Plan your event` the primary conversion action and `Call +44 7523 288220` the immediate alternative.
 - Establish a strong organic-search foundation with useful service pages, portfolio evidence, internal linking, structured data, and technically sound static HTML output.
 - Use real client work and verified client proof. Do not invent claims, prices, awards, locations, testimonials, venues, dates, or response times.
@@ -236,6 +236,7 @@ Service options:
 - Private Catering
 - Drinks Services
 - Kids' Experiences
+- Event Rentals
 
 Submit label: `Send my enquiry`.
 
@@ -289,7 +290,7 @@ Before content freeze, obtain:
 
 - At least three complete, named event case studies.
 - At least six approved Google review excerpts and attribution format.
-- At least twenty strong original photographs spanning the four services.
+- At least twenty strong original photographs spanning the five services.
 - Verified Google Business Profile town/region and profile link.
 - Approved social profile URLs.
 - Approved About story and founder/team information.
@@ -343,7 +344,7 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 2. **Content model:** configure static pages, service data, URL slugs, redirect map, and keyword map.
 3. **Design system:** encode the approved palette, typography, spacing, widths, components, and image treatment in Tailwind tokens and shared component classes.
 4. **Foundation:** build the HTML generator, header, footer, shared sections, metadata, sitemap and progressive JavaScript.
-5. **Core pages:** implement Home, Services, four service pages, Portfolio, About, How It Works, Reviews, FAQ, and Book Your Event.
+5. **Core pages:** implement Home, Services, five service pages, Portfolio, About, How It Works, Reviews, FAQ, and Book Your Event.
 6. **Conversion:** connect the static form endpoint, server-side validation, spam controls, click-to-call paths, privacy consent, and success/failure states.
 7. **Content:** optimise and import approved images, case studies, reviews, FAQs, and service copy.
 8. **SEO and migration:** generate metadata, schema, sitemap and canonicals, then configure redirects at the selected host.
@@ -413,3 +414,10 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-16 | Removed the Journal route and navigation item. Primary CTAs now use black with gold text, with a gold outline on dark sections. |
 | 2026-10-16 | Centered the home-hero copy (kicker, H1, intro, CTAs) on mobile below 768px; kept the left-aligned editorial hero from 768px up. Determined H1/intro max-widths so lines balance without overflowing on 320–430px screens. |
 | 2026-10-16 | Moved the desktop three-column header layout from the `md` to the `lg` breakpoint so tablet widths (768–1023px) use the compact logo-plus-menu-toggle header; fixed the right-edge CTA clipping and horizontal page overflow there. Extended the E2E mobile overflow sweep to 320–1440px. |
+| 2026-10-20 | Added an eleven-image drinks-services gallery with three enhanced low-resolution photographs, reused the accessible lightbox interaction, and replaced the generic Drinks Services card image with a dedicated garden drinks-table thumbnail. |
+| 2026-10-20 | Added a twelve-image Kids' Experiences gallery with four enhanced low-quality photographs, omitted one exact duplicate source, reused the accessible lightbox interaction, and introduced a dedicated blue-bow gift-bag service thumbnail. |
+| 2026-10-20 | Added Event Rentals as a fifth service with chair and table hire, a dedicated `/services/rentals/` page, service card, enquiry option, schema entry and updated service counts. |
+| 2026-10-20 | Replaced the Event Rentals placeholder photography with client-supplied gold Chiavari table and reception-room images, and added the branded chair-and-table rental options flyer with accessible HTML rental details. |
+| 2026-10-20 | Loosened the shared display and section heading typography by reducing negative tracking, increasing line-height, and widening the narrow heading containers so titles wrap less aggressively across the site. |
+| 2026-10-20 | Removed the drinks-services hero height cap so its portrait photograph displays at full natural height, matching the Kids' Experiences and Event Rentals heroes instead of being cropped. |
+| 2026-10-20 | Revamped the Event Decoration page with client-supplied styling photography: a full-height emerald ceremony hero, an updated service card and detail image, and an eleven-image lightbox gallery covering backdrops, tablescapes and place settings. |

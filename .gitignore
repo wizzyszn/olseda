@@ -9,4 +9,8 @@ dist/
 .vercel/
 .aws
 src/assets/private-catering/
+src/assets/drinks/
+src/assets/kids/
+src/assets/event-decoration/
+src/assets/renting/
 

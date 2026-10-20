@@ -40,7 +40,7 @@ Test the chosen endpoint and update the privacy notice with the provider before 
 
 The build generates:
 
-- Thirteen crawlable public routes and a custom 404 page
+- Fourteen crawlable public routes and a custom 404 page
 - Unique titles, descriptions, canonical URLs and one H1 per page
 - Open Graph metadata and service schema
 - `robots.txt` and `sitemap.xml`

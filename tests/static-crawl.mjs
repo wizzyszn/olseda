@@ -14,7 +14,7 @@ async function walk(dir) {
 }
 
 await walk(root);
-assert.equal(files.length, 14, 'Expected thirteen public pages and one 404 page');
+assert.equal(files.length, 15, 'Expected fourteen public pages and one 404 page');
 await assert.rejects(readFile(join(root, 'journal/index.html')), 'Journal should not be in the build');
 
 const titles = new Set();

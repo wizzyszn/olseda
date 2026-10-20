@@ -42,15 +42,15 @@
   .shell { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16; }
   .section { @apply py-20 md:py-28 lg:py-36; }
   .kicker { @apply text-[0.68rem] font-bold uppercase tracking-[0.16em] text-gold-dark; }
-  .display-title { @apply font-display text-[2.9rem] font-normal leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[5.25rem]; }
-  .section-title { @apply font-display text-[2.25rem] font-normal leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]; }
+  .display-title { @apply font-display text-[2.9rem] font-normal leading-[1.05] tracking-[-0.025em] sm:text-6xl lg:text-[5.25rem]; }
+  .section-title { @apply font-display text-[2.25rem] font-normal leading-[1.13] tracking-[-0.018em] sm:text-5xl lg:text-[3.5rem]; }
   .button-primary { @apply inline-flex min-h-12 items-center justify-center border border-black bg-black px-6 py-3 text-[0.78rem] font-bold text-gold transition duration-300 hover:border-gold hover:bg-gold hover:text-black; }
   .button-secondary { @apply inline-flex min-h-12 items-center justify-center border border-current bg-transparent px-6 py-3 text-[0.78rem] font-bold transition duration-300 hover:border-gold hover:bg-gold hover:text-black; }
   .text-link { @apply inline-flex min-h-9 items-center border-b border-current text-sm font-semibold; }
   .page-hero { @apply border-b border-line bg-white; }
   .page-hero-image { @apply grid lg:min-h-[570px] lg:grid-cols-[0.93fr_1.07fr]; }
   .page-hero-copy { @apply flex flex-col items-start justify-center px-5 py-16 sm:px-8 md:py-24 lg:pl-[max(3rem,calc((100vw-1312px)/2))] lg:pr-12; }
-  .page-hero-copy h1 { @apply mt-5 max-w-[11ch] font-display text-[2.9rem] font-normal leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.75rem]; }
+  .page-hero-copy h1 { @apply mt-5 max-w-[13ch] font-display text-[2.9rem] font-normal leading-[1.07] tracking-[-0.02em] sm:text-6xl lg:text-[4.75rem]; }
   .page-hero-copy > p:last-of-type { @apply mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base; }
   .page-hero-media { @apply h-[360px] overflow-hidden sm:h-[480px] lg:h-full lg:min-h-[570px]; }
   .page-hero-media img { @apply h-full w-full object-cover; }
