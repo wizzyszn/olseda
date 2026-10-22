@@ -17,7 +17,7 @@ The site must:
 
 - Communicate five services clearly: Event Decoration, Private Catering, Drinks Services, Kids' Experiences, and Event Rentals.
 - Make `Plan your event` the primary conversion action and `Call +44 7523 288220` the immediate alternative.
-- Establish a strong organic-search foundation with useful service pages, portfolio evidence, internal linking, structured data, and technically sound static HTML output.
+- Establish a strong organic-search foundation with useful service pages, service photography, internal linking, structured data, and technically sound static HTML output.
 - Use real client work and verified client proof. Do not invent claims, prices, awards, locations, testimonials, venues, dates, or response times.
 - Be maintainable without a proprietary page builder.
 
@@ -74,8 +74,6 @@ Create these canonical public routes:
 - `/services/private-catering/`
 - `/services/drinks-services/`
 - `/services/kids-experiences/`
-- `/portfolio/` - Case-study archive
-- `/portfolio/{event-slug}/` - Individual event case study
 - `/how-it-works/` - Enquiry and delivery process
 - `/reviews/` - Curated Google review excerpts
 - `/faq/`
@@ -91,7 +89,6 @@ Desktop and mobile navigation:
 
 - Home
 - Services
-- Portfolio
 - About
 - Contact
 - Primary CTA: `Plan your event`
@@ -124,23 +121,11 @@ Each service page must contain:
 - Clear explanation of what the service covers.
 - Client-approved deliverables or options.
 - Relevant original photography.
-- Related portfolio case studies.
 - Service-specific FAQs based on real client answers.
 - Links to related services where combining services helps the visitor.
 - `Plan your event` and click-to-call actions.
 
 Do not duplicate paragraphs across service pages.
-
-### Portfolio
-
-Use individual case studies rather than a context-free image gallery. Each published case study requires:
-
-- Event title, event type, general location, and services provided.
-- A short client brief or goal.
-- Description of Olseda's work and decisions.
-- A result section without fabricated performance claims.
-- Optimised image gallery with contextual alternative text.
-- Links to relevant service pages and the enquiry form.
 
 ### Reviews
 
@@ -257,7 +242,7 @@ Provide persistent labels, required indicators, accessible descriptions, inline 
 ### Search architecture
 
 - Create a keyword-to-page map before writing final copy so one primary page owns each core intent.
-- Target UK-wide service intent through complete service pages, portfolio evidence, and useful FAQs.
+- Target UK-wide service intent through complete service pages, useful FAQs and service photography.
 - Use the verified Google Business Profile town/region consistently while keeping the street address private.
 - Do not guess a locality or publish thin location pages.
 - Use descriptive anchors between services, case studies, FAQs, and the booking page.
@@ -344,7 +329,7 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 2. **Content model:** configure static pages, service data, URL slugs, redirect map, and keyword map.
 3. **Design system:** encode the approved palette, typography, spacing, widths, components, and image treatment in Tailwind tokens and shared component classes.
 4. **Foundation:** build the HTML generator, header, footer, shared sections, metadata, sitemap and progressive JavaScript.
-5. **Core pages:** implement Home, Services, five service pages, Portfolio, About, How It Works, Reviews, FAQ, and Book Your Event.
+5. **Core pages:** implement Home, Services, five service pages, About, How It Works, Reviews, FAQ, and Book Your Event.
 6. **Conversion:** connect the static form endpoint, server-side validation, spam controls, click-to-call paths, privacy consent, and success/failure states.
 7. **Content:** optimise and import approved images, case studies, reviews, FAQs, and service copy.
 8. **SEO and migration:** generate metadata, schema, sitemap and canonicals, then configure redirects at the selected host.
@@ -366,7 +351,7 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 - Test all enquiry fields, invalid formats, missing consent, missing services, success, endpoint failure and the email-app fallback.
 - Verify production form delivery to `info@olsedaevents.co.uk`, safe formatting and visitor `Reply-To` after selecting the form provider.
 - Test click-to-call links on supported mobile devices.
-- Test portfolio, service routes, the custom 404 page and future case-study routes as they are added.
+- Test service routes, the custom 404 page and future routes as they are added.
 
 ### Accessibility and quality
 
@@ -422,3 +407,4 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-20 | Removed the drinks-services hero height cap so its portrait photograph displays at full natural height, matching the Kids' Experiences and Event Rentals heroes instead of being cropped. |
 | 2026-10-20 | Revamped the Event Decoration page with client-supplied styling photography: a full-height emerald ceremony hero, an updated service card and detail image, and an eleven-image lightbox gallery covering backdrops, tablescapes and place settings. |
 | 2026-10-22 | Updated the rentals flyer and options to remove basic chairs and 4ft/6ft tables, replacing them with adult and kids' Chiavari chairs, kids' party tables, and small, medium and kids' event bundles. |
+| 2026-10-22 | Removed the Portfolio page, primary and footer navigation links, and the homepage portfolio link; retained the selected-work showcase on the homepage without a separate archive. |
