@@ -317,14 +317,14 @@ function rentalsOptions() {
       <div class="self-start">
         <p class="kicker">Chair &amp; table hire</p>
         <h2 id="rentals-options-title" class="section-title mt-4 max-w-[14ch]">Rental options at a glance.</h2>
-        <p class="mt-6 max-w-xl leading-8 text-muted">Choose individual chairs and tables or a bundle sized around your guest count. Delivery, setup and finishing touches can be discussed as part of your enquiry.</p>
+        <p class="mt-6 max-w-xl leading-8 text-muted">Choose adult or kids' Chiavari chairs, kids' party tables, or a bundle sized around your guest count. Delivery, setup and finishing touches can be discussed as part of your enquiry.</p>
         <div class="mt-10 grid gap-8 sm:grid-cols-2">
           <div>
             <h3 class="font-display text-2xl">Individual rentals</h3>
             <ul class="mt-4 divide-y divide-line border-y border-line text-sm">
-              <li class="py-3">Basic chair</li>
-              <li class="py-3">6ft table <span class="text-muted">(seats 6–8)</span></li>
-              <li class="py-3">4ft table <span class="text-muted">(seats 4)</span></li>
+              <li class="py-3">Adult Chiavari chair</li>
+              <li class="py-3">Kids Chiavari chair</li>
+              <li class="py-3">Kids party table <span class="text-muted">(seats 6–8)</span></li>
             </ul>
           </div>
           <div>
@@ -332,19 +332,19 @@ function rentalsOptions() {
             <ul class="mt-4 divide-y divide-line border-y border-line text-sm">
               <li class="py-3">Small event bundle <span class="block text-muted">2 tables + 12 chairs · up to 12 guests</span></li>
               <li class="py-3">Medium event bundle <span class="block text-muted">5 tables + 30 chairs · up to 30 guests</span></li>
-              <li class="py-3">Large event bundle <span class="block text-muted">10 tables + 60 chairs · up to 60 guests</span></li>
+              <li class="py-3">Kids event bundle <span class="block text-muted">Low-height tables + Chiavari chairs for children</span></li>
             </ul>
           </div>
         </div>
         <div class="mt-8 border-t border-line pt-6 text-sm leading-7 text-muted">
-          <p>Delivery is available based on distance. Setup and breakdown services can be arranged, along with table linens and chair covers.</p>
+          <p>Delivery is available based on distance. Setup and breakdown services can be arranged, along with table linens, chair covers, catering and drink packages, and custom floral or decor details.</p>
           <p class="mt-3">More tables and chairs are available on request. Enquire for current availability and delivery details.</p>
         </div>
         <a class="button-primary mt-8" href="/book-your-event/">Enquire about rentals</a>
       </div>
       <figure class="self-start border border-line bg-white p-3 sm:p-4">
-        <img class="w-full" src="/assets/images/rentals/rental-options.webp" alt="EventsbyOlseda chair and table rental options, including individual chairs and tables, event bundles for up to 60 guests, delivery, setup and add-ons" width="1400" height="1875" loading="lazy" decoding="async">
-        <figcaption class="mt-4 px-1 text-xs leading-6 text-muted">Individual rentals and bundle packages, with delivery, setup and add-ons available on request.</figcaption>
+        <img class="w-full" src="/assets/images/rentals/rental-options.webp" alt="EventsbyOlseda chair and table rental flyer showing adult and kids Chiavari chairs, kids party tables, event bundles, delivery, setup and add-ons" width="1400" height="1875" loading="lazy" decoding="async">
+        <figcaption class="mt-4 px-1 text-xs leading-6 text-muted">Adult and kids' Chiavari chairs, kids' party tables and event bundles, with delivery, setup and add-ons available on request.</figcaption>
       </figure>
     </div>
   </section>`;
@@ -368,7 +368,7 @@ const serviceData = {
   '/services/private-catering/': ['Private catering','Food planned for your guests and occasion.','Personalised catering shaped around the event details you share with us.','private-catering.webp','Prepared rice and chicken portions for event catering','Your menu brief','Start with the practical details.','Share your date, venue, expected guest count and event type. Include dietary or service requirements in your enquiry so they can be discussed as part of the proposal.',['Private celebrations','Weddings and birthdays','Corporate events','Guest and dietary requirements discussed before confirmation'],'Discuss private catering'],
   '/services/drinks-services/': ['Drinks services','Refreshments that complement the occasion.','Drink arrangements planned as part of your wider event experience.','drinks/whiskey-cocktail-display.webp','Miniature whiskey bottles and cigars presented in cut-glass tumblers for cocktail hour','Your event details','A tailored drinks conversation.','Tell us your event type, date, location and guest count, along with the refreshments you have in mind. We will discuss what fits the occasion and how it connects with your other services.',['Private celebrations','Weddings and birthdays','Corporate occasions','Available alongside styling or catering enquiries'],'Discuss drinks services'],
   '/services/kids-experiences/': ["Kids' experiences","Thoughtful details for children's celebrations.",'Fun, engaging experiences designed around the children and the occasion.','kids/unique-party-bags.webp',"Colourful children's party bags filled with toys, sweets and creative treats",'Their celebration','Make the younger guests feel included.','Share the age group, event type, location, guest count and ideas you already have. Olseda Events will use your brief to discuss suitable details for the celebration.',["Children's birthdays","Kids' experiences within family celebrations",'Party details and guest treats','Available with decoration or catering enquiries'],"Discuss a kids' experience"],
-  '/services/rentals/': ['Event Rentals','Chairs and tables for your celebration.','Practical chair and table hire to complete your event setup.','rentals/gold-chiavari-table-setting.webp','A round table dressed in white linen surrounded by gold Chiavari chairs','Your setup','Furniture planned around your guest list.','Tell us your event type, date, venue and estimated guest count, along with the chairs and tables you need. Olseda Events will use those details to discuss availability and the practical arrangements for your occasion.',['Basic chair hire','4ft and 6ft folding tables','Small, medium and large event bundles','Table linens, chair covers and setup available on request'],'Discuss event rentals']
+  '/services/rentals/': ['Event Rentals','Chairs and tables for your celebration.','Practical chair and table hire to complete your event setup.','rentals/gold-chiavari-table-setting.webp','A round table dressed in white linen surrounded by gold Chiavari chairs','Your setup','Furniture planned around your guest list.','Tell us your event type, date, venue and estimated guest count, along with the chairs and tables you need. Olseda Events will use those details to discuss availability and the practical arrangements for your occasion.',['Adult and kids Chiavari chair hire',"Kids' party tables (seats 6–8)",'Small, medium and kids event bundles','Table linens, chair covers, setup and decor add-ons'],'Discuss event rentals']
 };
 
 const pages = new Map([['/', home]]);
