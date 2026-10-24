@@ -32,6 +32,7 @@ try {
   assert.match(await page.locator('.service-card').filter({ hasText: 'Event Rentals' }).locator('img').getAttribute('src'), /rentals\/gold-chiavari-table-setting\.webp$/);
   assert.match(await page.locator('.service-card').filter({ hasText: 'Event Decoration' }).locator('img').getAttribute('src'), /event-decoration\/white-green-table-styling\.webp$/);
   assert.equal(await page.locator('img[src$="private-catering/party-feast-platter.webp"]').count(), 1);
+  assert.equal(await page.locator('img[src$="event-decoration/black-gold-banquet-table.webp"]').count(), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.ok(await page.evaluate(() => document.documentElement.classList.contains('lenis')), 'Lenis should initialise');
   const headerCta = page.locator('header .button-primary').first();

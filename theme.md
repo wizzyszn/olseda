@@ -413,3 +413,4 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-24 | Replaced the hardcoded second-website URL with the `SECOND_WEBSITE_URL` environment variable, with `.env` support and a documented default. |
 | 2026-10-24 | Replaced the selected-work catering image and private catering detail image with the new party feast platter photograph. |
 | 2026-10-24 | Updated the Google reviews links to open the verified EventsbyOlseda review listing directly. |
+| 2026-10-24 | Replaced the homepage “Elegant table styling” selected-work image with the new gold and black banquet table photograph. |
