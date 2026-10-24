@@ -12,7 +12,7 @@ const phoneHref = '+447523288220';
 const email = 'info@olsedaevents.co.uk';
 const secondWebsite = process.env.SECOND_WEBSITE_URL || 'https://www.eventsbyolseda.com';
 const secondWebsiteLabel = new URL(secondWebsite).host;
-const googleReviews = 'https://www.google.com/search?hl=en-GB&q=EventsbyOlseda&kgmid=%2Fg%2F11zy0ltf54';
+const googleReviews = 'https://www.google.com/search?hl=en-GB&q=EventsbyOlseda&kgmid=%2Fg%2F11zy0ltf54#lrd=0x48774f006a4959a9:0xd5c8ededc51d7eae,1,,,,';
 const assetVersion = Date.now().toString(36);
 
 const routes = [
