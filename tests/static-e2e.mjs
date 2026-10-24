@@ -200,6 +200,12 @@ try {
   await decorationLightbox.waitFor({ state: 'hidden' });
 
   await page.goto(`${baseUrl}/book-your-event/`, { waitUntil: 'networkidle' });
+  const enquiryHero = page.locator('.enquiry-hero');
+  await enquiryHero.waitFor();
+  assert.equal(await page.locator('.page-hero-media').count(), 0);
+  assert.equal(await enquiryHero.getByRole('heading', { level: 1, name: 'Let’s plan something memorable.' }).count(), 1);
+  assert.equal(await enquiryHero.getByRole('link', { name: 'Start an enquiry' }).getAttribute('href'), '#enquire');
+  assert.equal(await enquiryHero.getByRole('link', { name: /Call \+44/ }).getAttribute('href'), 'tel:+447523288220');
   await page.screenshot({ path: '/tmp/olseda-book-desktop-viewport.png' });
   const form = page.locator('[data-enquiry-form]');
   await form.locator('[name="full_name"]').fill('Website QA');

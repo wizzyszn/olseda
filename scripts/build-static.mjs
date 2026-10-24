@@ -91,6 +91,34 @@ ${footer()}
 </body></html>`;
 }
 
+const enquiryHero = () => `<section class="enquiry-hero">
+  <div class="shell">
+    <div class="enquiry-hero-head" data-reveal>
+      <p class="kicker">Start your enquiry</p>
+      <p class="enquiry-hero-index">Enquiries / 01</p>
+    </div>
+    <div class="enquiry-hero-layout">
+      <h1 class="display-title max-w-[12ch]" data-reveal>Let’s plan something memorable.</h1>
+      <div class="enquiry-hero-aside" data-reveal>
+        <p class="text-sm leading-7 text-muted sm:text-base">Share what you know so far. Olseda Events will use your brief to discuss services, practical details and the next step.</p>
+        <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 lg:flex-col lg:items-start lg:gap-4 xl:flex-row xl:items-center xl:gap-6">
+          <a class="button-primary" href="#enquire">Start an enquiry</a>
+          <a class="text-link" href="tel:${phoneHref}">Call ${phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+    <div class="enquiry-hero-footer" data-reveal>
+      <p class="enquiry-hero-note">A few details help us shape the right response.</p>
+      <ul class="enquiry-hero-prompts">
+        <li><span>01</span>Event type</li>
+        <li><span>02</span>Date &amp; venue</li>
+        <li><span>03</span>Guest count</li>
+        <li><span>04</span>Services</li>
+      </ul>
+    </div>
+  </div>
+</section>`;
+
 const pageHero = (kicker, title, intro) => {
   const isCatering = /catering/i.test(kicker);
   const isDrinks = /drinks/i.test(kicker);
@@ -391,7 +419,7 @@ pages.set('/about/', page({ path:'/about/', title:'About Olseda Events', descrip
 pages.set('/how-it-works/', page({ path:'/how-it-works/', title:'How It Works', description:'See how Olseda Events turns your event brief into a tailored celebration.', body:`${pageHero('How it works','A clear path to your celebration.','Start with the details you know. We will use them to discuss the right services and next steps for your event.')}${processSection()}${enquirySection()}` }));
 pages.set('/faq/', page({ path:'/faq/', title:'Frequently Asked Questions', description:'Answers about booking Olseda Events services, locations and event information.', body:`${pageHero('Frequently asked questions','Questions before you enquire?','These answers cover the information confirmed for launch. Tell us about your event if your question is not listed.')}${faqSection(true)}${enquirySection()}` }));
 pages.set('/reviews/', page({ path:'/reviews/', title:'Customer Reviews', description:'Read current EventsbyOlseda customer feedback on Google.', body:`${pageHero('Client feedback','Feedback you can verify.','Visit the EventsbyOlseda Google profile to read current customer reviews at source.')}<section class="section"><div class="shell"><a class="button-primary" href="${googleReviews}" target="_blank" rel="noopener noreferrer">Read Google reviews</a></div></section>${enquirySection()}` }));
-pages.set('/book-your-event/', page({ path:'/book-your-event/', title:'Book Your Event', description:'Tell Olseda Events about your celebration and request a tailored event proposal.', body:`${pageHero('Start your enquiry','Let’s plan something memorable.','Share what you know so far. Olseda Events will use your brief to discuss services, practical details and the next step.')}${enquirySection()}` }));
+pages.set('/book-your-event/', page({ path:'/book-your-event/', title:'Book Your Event', description:'Tell Olseda Events about your celebration and request a tailored event proposal.', body:`${enquiryHero()}${enquirySection()}` }));
 pages.set('/privacy-policy/', page({ path:'/privacy-policy/', title:'Privacy Notice', description:'How Olseda Events handles information submitted through this website.', body:`${pageHero('Privacy','How we handle your information.','This notice explains how enquiry details are used when you contact Olseda Events.')}<section class="section"><div class="shell max-w-4xl space-y-8 leading-8 text-muted"><div><h2 class="font-display text-2xl text-ink">Information you provide</h2><p class="mt-3">When you enquire, you may provide your name, email address, telephone number and details about your event. Olseda Events uses this information to respond to your request and discuss its services.</p></div><div><h2 class="font-display text-2xl text-ink">Sharing and retention</h2><p class="mt-3">Your information should only be shared with service providers needed to operate the website or respond to your enquiry. Enquiry details should be retained only as long as reasonably required for those purposes and applicable legal obligations.</p></div><div><h2 class="font-display text-2xl text-ink">Contact</h2><p class="mt-3">For questions about your information, email <a class="underline text-ink" href="mailto:${email}">${email}</a>.</p></div></div></section>` }));
 
 const notFound = page({ path:'/404.html', title:'Page Not Found', description:'The requested page could not be found.', robots:'noindex, follow', schema:false, body:`<section class="section min-h-[55vh]"><div class="shell"><p class="kicker">404</p><h1 class="display-title mt-4">This page could not be found.</h1><p class="mt-5 text-muted">The link may have changed or the page may no longer exist.</p><a class="button-primary mt-8" href="/">Return home</a></div></section>` });

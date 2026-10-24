@@ -414,3 +414,4 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-24 | Replaced the selected-work catering image and private catering detail image with the new party feast platter photograph. |
 | 2026-10-24 | Updated the Google reviews links to open the verified EventsbyOlseda review listing directly. |
 | 2026-10-24 | Replaced the homepage “Elegant table styling” selected-work image with the new gold and black banquet table photograph. |
+| 2026-10-24 | Removed the booking-page hero image and rebuilt the “Let’s plan something memorable.” section as a full-width typographic enquiry introduction with practical prompts and contact options. |
