@@ -409,3 +409,4 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-22 | Updated the rentals flyer and options to remove basic chairs and 4ft/6ft tables, replacing them with adult and kids' Chiavari chairs, kids' party tables, and small, medium and kids' event bundles. |
 | 2026-10-22 | Removed the Portfolio page, primary and footer navigation links, and the homepage portfolio link; retained the selected-work showcase on the homepage without a separate archive. |
 | 2026-10-24 | Added a highlighted footer link to the second EventsbyOlseda website at www.eventsbyolseda.com. |
+| 2026-10-24 | Moved the second-website URL into the build configuration and derived the footer label from it. |
