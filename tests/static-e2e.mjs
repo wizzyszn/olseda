@@ -20,6 +20,10 @@ try {
   await page.getByRole('heading', { level: 1, name: 'Beautiful moments, thoughtfully created.' }).waitFor();
   assert.equal(await page.locator('h1').count(), 1);
   assert.ok(await page.locator(`a[href="tel:+447523288220"]`).count() >= 1);
+  const secondWebsite = page.getByRole('link', { name: /www\.eventsbyolseda\.com/i });
+  assert.equal(await secondWebsite.getAttribute('href'), 'https://www.eventsbyolseda.com');
+  assert.equal(await secondWebsite.getAttribute('target'), '_blank');
+  assert.match(await secondWebsite.getAttribute('rel'), /noopener/);
   assert.equal(await page.getByRole('link', { name: 'Journal' }).count(), 0);
   assert.match(await page.locator('.service-card').filter({ hasText: 'Drinks Services' }).locator('img').getAttribute('src'), /drinks\/garden-drinks-table\.webp$/);
   assert.match(await page.locator('.service-card').filter({ hasText: "Kids' Experiences" }).locator('img').getAttribute('src'), /kids\/blue-bow-gift-bags\.webp$/);
