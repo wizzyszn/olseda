@@ -1,5 +1,8 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { loadEnvFile } from 'node:process';
+
+try { loadEnvFile(); } catch { /* No local .env file */ }
 
 const root = new URL('..', import.meta.url).pathname;
 const out = join(root, 'dist/site');
@@ -7,7 +10,7 @@ const domain = 'https://olsedaevents.co.uk';
 const phoneDisplay = '+44 7523 288220';
 const phoneHref = '+447523288220';
 const email = 'info@olsedaevents.co.uk';
-const secondWebsite = 'https://www.eventsbyolseda.com';
+const secondWebsite = process.env.SECOND_WEBSITE_URL || 'https://www.eventsbyolseda.com';
 const secondWebsiteLabel = new URL(secondWebsite).host;
 const googleReviews = 'https://www.google.com/search?hl=en-GB&q=EventsbyOlseda&kgmid=%2Fg%2F11zy0ltf54';
 const assetVersion = Date.now().toString(36);

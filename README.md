@@ -26,6 +26,10 @@ pnpm dev
 
 Then open `http://localhost:8081`.
 
+## Configuration
+
+The footer’s second-website link is built from `SECOND_WEBSITE_URL`. It defaults to `https://www.eventsbyolseda.com` when unset. For local overrides, copy `.env.example` to `.env` and update the value. For production, set `SECOND_WEBSITE_URL` in the Vercel project’s environment variables.
+
 The motion layer adds scroll reveals, a subtle hero parallax, page progress, and hover/focus feedback. Touch scrolling stays native, and reduced-motion preferences disable the decorative effects. Lenis is copied into the static build, so the deployed site does not rely on a CDN.
 
 ## Enquiry form
