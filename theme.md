@@ -408,9 +408,6 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-20 | Revamped the Event Decoration page with client-supplied styling photography: a full-height emerald ceremony hero, an updated service card and detail image, and an eleven-image lightbox gallery covering backdrops, tablescapes and place settings. |
 | 2026-10-22 | Updated the rentals flyer and options to remove basic chairs and 4ft/6ft tables, replacing them with adult and kids' Chiavari chairs, kids' party tables, and small, medium and kids' event bundles. |
 | 2026-10-22 | Removed the Portfolio page, primary and footer navigation links, and the homepage portfolio link; retained the selected-work showcase on the homepage without a separate archive. |
-| 2026-10-24 | Added a highlighted footer link to the second EventsbyOlseda website at www.eventsbyolseda.com. |
-| 2026-10-24 | Moved the second-website URL into the build configuration and derived the footer label from it. |
-| 2026-10-24 | Replaced the hardcoded second-website URL with the `SECOND_WEBSITE_URL` environment variable, with `.env` support and a documented default. |
 | 2026-10-24 | Replaced the selected-work catering image and private catering detail image with the new party feast platter photograph. |
 | 2026-10-24 | Updated the Google reviews links to open the verified EventsbyOlseda review listing directly. |
 | 2026-10-24 | Replaced the homepage “Elegant table styling” selected-work image with the new gold and black banquet table photograph. |

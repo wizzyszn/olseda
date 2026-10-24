@@ -1,8 +1,5 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { loadEnvFile } from 'node:process';
-
-try { loadEnvFile(); } catch { /* No local .env file */ }
 
 const root = new URL('..', import.meta.url).pathname;
 const out = join(root, 'dist/site');
@@ -10,8 +7,6 @@ const domain = 'https://olsedaevents.co.uk';
 const phoneDisplay = '+44 7523 288220';
 const phoneHref = '+447523288220';
 const email = 'info@olsedaevents.co.uk';
-const secondWebsite = process.env.SECOND_WEBSITE_URL || 'https://www.eventsbyolseda.com';
-const secondWebsiteLabel = new URL(secondWebsite).host;
 const googleReviews = 'https://www.google.com/search?hl=en-GB&q=EventsbyOlseda&kgmid=%2Fg%2F11zy0ltf54#lrd=0x48774f006a4959a9:0xd5c8ededc51d7eae,1,,,,';
 const assetVersion = Date.now().toString(36);
 
@@ -58,7 +53,7 @@ function footer() {
       <div class="grid items-start gap-8 md:grid-cols-[1.2fr_1.5fr_1fr] md:gap-12">
         <a href="/" class="font-display text-xl text-gold">EventsbyOlseda</a>
         <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-3 text-xs text-neutral-300"><a class="hover:text-white" href="/">Home</a><a class="hover:text-white" href="/services/">Services</a><a class="hover:text-white" href="/about/">About</a><a class="hover:text-white" href="/book-your-event/">Contact</a></nav>
-        <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a><a class="mt-2 border-t border-white/15 pt-3 font-semibold text-gold hover:text-white" href="${secondWebsite}" target="_blank" rel="noopener noreferrer"><span class="block text-[0.62rem] font-bold uppercase tracking-[0.14em] text-neutral-400">Our second website</span><span class="block break-all">${secondWebsiteLabel} <span aria-hidden="true">↗</span></span></a></div>
+        <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a></div>
       </div>
       <div class="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-[0.68rem] text-neutral-500"><span>© ${new Date().getUTCFullYear()} Olseda Events. All rights reserved.</span><a href="/privacy-policy/" class="hover:text-white">Privacy</a></div>
     </div>
