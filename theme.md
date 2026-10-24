@@ -411,3 +411,4 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-24 | Added a highlighted footer link to the second EventsbyOlseda website at www.eventsbyolseda.com. |
 | 2026-10-24 | Moved the second-website URL into the build configuration and derived the footer label from it. |
 | 2026-10-24 | Replaced the hardcoded second-website URL with the `SECOND_WEBSITE_URL` environment variable, with `.env` support and a documented default. |
+| 2026-10-24 | Replaced the selected-work catering image and private catering detail image with the new party feast platter photograph. |

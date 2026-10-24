@@ -29,6 +29,7 @@ try {
   assert.match(await page.locator('.service-card').filter({ hasText: "Kids' Experiences" }).locator('img').getAttribute('src'), /kids\/blue-bow-gift-bags\.webp$/);
   assert.match(await page.locator('.service-card').filter({ hasText: 'Event Rentals' }).locator('img').getAttribute('src'), /rentals\/gold-chiavari-table-setting\.webp$/);
   assert.match(await page.locator('.service-card').filter({ hasText: 'Event Decoration' }).locator('img').getAttribute('src'), /event-decoration\/white-green-table-styling\.webp$/);
+  assert.equal(await page.locator('img[src$="private-catering/party-feast-platter.webp"]').count(), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.ok(await page.evaluate(() => document.documentElement.classList.contains('lenis')), 'Lenis should initialise');
   const headerCta = page.locator('header .button-primary').first();
@@ -83,6 +84,7 @@ try {
   const cateringHero = page.locator('.page-hero-media img');
   assert.match(await cateringHero.getAttribute('src'), /private-catering-hero-v2\.webp$/);
   assert.equal(await cateringHero.evaluate((image) => image.naturalWidth), 2000);
+  assert.match(await page.locator('main > section.section figure img').first().getAttribute('src'), /private-catering\/party-feast-platter\.webp$/);
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(350);
   await page.screenshot({ path: '/tmp/olseda-private-catering-hero-desktop.png' });
