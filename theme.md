@@ -68,7 +68,7 @@ Warm, composed, celebratory, and specific. Prefer plain UK English, short senten
 Create these canonical public routes:
 
 - `/` - Home
-- `/about/` - About Olseda Events
+- `/about/` - About Us
 - `/services/` - Services overview
 - `/services/event-decoration/`
 - `/services/private-catering/`
@@ -412,3 +412,6 @@ Use self-hosted subset fonts, minimal font weights, responsive images, no render
 | 2026-10-24 | Updated the Google reviews links to open the verified EventsbyOlseda review listing directly. |
 | 2026-10-24 | Replaced the homepage “Elegant table styling” selected-work image with the new gold and black banquet table photograph. |
 | 2026-10-24 | Removed the booking-page hero image and rebuilt the “Let’s plan something memorable.” section as a full-width typographic enquiry introduction with practical prompts and contact options. |
+| 2026-10-26 | Added the verified `@eventsbyolseda` Instagram and TikTok profiles to the footer and enquiry contact panel, and included both in the organisation schema as `sameAs` links. |
+| 2026-10-26 | Replaced the private catering “Start with the practical details” image with the client-supplied photograph of individual jollof rice and meat meal trays. |
+| 2026-10-27 | Reused the jollof rice and meat meal-tray photograph for the homepage selected-work catering tile and renamed the About page heading and page title to “About Us”. |
