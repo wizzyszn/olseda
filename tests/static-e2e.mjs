@@ -88,15 +88,15 @@ try {
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(350);
   await page.screenshot({ path: '/tmp/olseda-private-catering-hero-desktop.png' });
-  assert.equal(await page.locator('[data-gallery-item]').count(), 8);
+  assert.equal(await page.locator('[data-gallery-item]').count(), 9);
   const firstGalleryImage = page.locator('[data-gallery-item]').first();
   await firstGalleryImage.click();
   const lightbox = page.locator('[data-gallery-dialog]');
   await lightbox.waitFor({ state: 'visible' });
-  assert.match(await lightbox.locator('[data-gallery-caption]').innerText(), /1 of 8/);
+  assert.match(await lightbox.locator('[data-gallery-caption]').innerText(), /1 of 9/);
   await page.screenshot({ path: '/tmp/olseda-private-catering-lightbox.png' });
   await lightbox.locator('[data-gallery-next]').click();
-  assert.match(await lightbox.locator('[data-gallery-caption]').innerText(), /2 of 8/);
+  assert.match(await lightbox.locator('[data-gallery-caption]').innerText(), /2 of 9/);
   await page.keyboard.press('Escape');
   await lightbox.waitFor({ state: 'hidden' });
   const cateringHeight = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -243,7 +243,7 @@ try {
   await mobile.goto(`${baseUrl}/services/private-catering/`, { waitUntil: 'networkidle' });
   assert.match(await mobile.locator('.page-hero-media img').getAttribute('src'), /private-catering-hero-v2\.webp$/);
   await mobile.screenshot({ path: '/tmp/olseda-private-catering-hero-mobile.png' });
-  assert.equal(await mobile.locator('[data-gallery-item]').count(), 8);
+  assert.equal(await mobile.locator('[data-gallery-item]').count(), 9);
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await mobile.locator('[data-gallery-item]').first().scrollIntoViewIfNeeded();
   await mobile.waitForFunction(() => [...document.querySelectorAll('[data-gallery-item] img')].some((image) => image.complete && image.naturalWidth > 0));

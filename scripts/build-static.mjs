@@ -55,8 +55,8 @@ function footer() {
     <div class="shell">
       <div class="grid items-start gap-8 md:grid-cols-[1.2fr_1.5fr_1fr] md:gap-12">
         <a href="/" class="font-display text-xl text-gold">EventsbyOlseda</a>
-        <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-3 text-xs text-neutral-300"><a class="hover:text-white" href="/">Home</a><a class="hover:text-white" href="/services/">Services</a><a class="hover:text-white" href="/about/">About</a><a class="hover:text-white" href="/book-your-event/">Contact</a></nav>
-        <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a><div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 md:justify-end"><a class="hover:text-white" href="${instagram}" target="_blank" rel="noopener noreferrer">Instagram ${socialHandle}</a><a class="hover:text-white" href="${tiktok}" target="_blank" rel="noopener noreferrer">TikTok ${socialHandle}</a></div></div>
+        <nav aria-label="Footer navigation" class="grid gap-2.5 text-xs text-neutral-300"><a class="hover:text-white" href="/">Home</a><a class="hover:text-white" href="/services/">Services</a><a class="hover:text-white" href="/about/">About</a><a class="hover:text-white" href="/book-your-event/">Contact</a></nav>
+        <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a><address class="not-italic leading-6">210 Edinburgh Road<br>Nuneaton<br>CV10 9FP</address><div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 md:justify-end"><a class="hover:text-white" href="${instagram}" target="_blank" rel="noopener noreferrer">Instagram ${socialHandle}</a><a class="hover:text-white" href="${tiktok}" target="_blank" rel="noopener noreferrer">TikTok ${socialHandle}</a></div></div>
       </div>
       <div class="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-[0.68rem] text-neutral-500"><span>© ${new Date().getUTCFullYear()} Olseda Events. All rights reserved.</span><a href="/privacy-policy/" class="hover:text-white">Privacy</a></div>
     </div>
@@ -193,6 +193,7 @@ const privateCateringImages = [
   ['assorted-meats.webp', 'A vibrant platter of assorted meats and greens', 1312, 1402, 'portrait-short'],
   ['stewed-speciality.webp', 'A freshly prepared traditional speciality with greens and a rich sauce', 1328, 1184, 'square'],
   ['grilled-skewers.webp', 'Grilled meat and pepper skewers prepared for an event', 941, 1672, 'portrait-short'],
+  ['gold-chafing-dish-feast.webp', 'Golden chafing dishes filled with grilled chicken, rice and celebration dishes', 1472, 1840, 'landscape'],
 ];
 
 function privateCateringGallery() {
