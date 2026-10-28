@@ -12,11 +12,93 @@ const tiktok = 'https://www.tiktok.com/@eventsbyolseda';
 const socialHandle = '@eventsbyolseda';
 const googleReviews = 'https://www.google.com/search?hl=en-GB&q=EventsbyOlseda&kgmid=%2Fg%2F11zy0ltf54#lrd=0x48774f006a4959a9:0xd5c8ededc51d7eae,1,,,,';
 const assetVersion = Date.now().toString(36);
+const buildDate = new Date().toISOString().slice(0, 10);
+const siteName = 'Olseda Events';
+const alternateName = 'EventsbyOlseda';
+const businessId = `${domain}/#business`;
+const websiteId = `${domain}/#website`;
+const defaultRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const businessAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: '210 Edinburgh Road',
+  addressLocality: 'Nuneaton',
+  addressRegion: 'Warwickshire',
+  postalCode: 'CV10 9FP',
+  addressCountry: 'GB'
+};
+const serviceArea = [
+  { '@type': 'City', name: 'Nuneaton' },
+  { '@type': 'AdministrativeArea', name: 'Warwickshire' },
+  { '@type': 'Country', name: 'United Kingdom' }
+];
 
 const routes = [
   '/', '/services/', '/services/event-decoration/', '/services/private-catering/',
   '/services/drinks-services/', '/services/kids-experiences/', '/services/rentals/', '/about/',
   '/how-it-works/', '/reviews/', '/faq/', '/book-your-event/', '/privacy-policy/'
+];
+
+const serviceCatalog = [
+  { name: 'Event Decoration', path: '/services/event-decoration/', cardImage: 'event-decoration/white-green-table-styling.webp', blurb: 'Creative styling that sets the tone.' },
+  { name: 'Private Catering', path: '/services/private-catering/', cardImage: 'private-catering-hero-v2.webp', blurb: 'Generous food planned around your guests.' },
+  { name: 'Drinks Services', path: '/services/drinks-services/', cardImage: 'drinks/garden-drinks-table.webp', blurb: 'Refreshments and drinks stations for the occasion.' },
+  { name: "Kids' Experiences", path: '/services/kids-experiences/', cardImage: 'kids/blue-bow-gift-bags.webp', blurb: 'Thoughtful details for younger guests.' },
+  { name: 'Event Rentals', path: '/services/rentals/', cardImage: 'rentals/gold-chiavari-table-setting.webp', blurb: 'Chairs, tables and practical event hire.' }
+];
+
+const heroImages = {
+  '/': ['hero-table-wide.webp', 'An elegant blue, white and gold table setting prepared for an Olseda event'],
+  '/services/': ['hero-table-wide.webp', 'An elegant blue, white and gold table setting prepared for an Olseda event'],
+  '/services/event-decoration/': ['event-decoration/emerald-green-wedding-arch.webp', 'An emerald green and gold wedding ceremony setup with a floral arch, draped table and gold chairs'],
+  '/services/private-catering/': ['private-catering-hero-v2.webp', 'A beautifully presented private catering table with Nigerian dishes, pastries and individual meals'],
+  '/services/drinks-services/': ['drinks/birthday-cocktail-hero.webp', 'A festive cocktail table with citrus drinks, bottles, flowers and a mirrored disco ball'],
+  '/services/kids-experiences/': ['kids-experiences.webp', "Colourful gift bags and celebration details prepared for a children's party"],
+  '/services/rentals/': ['rentals/reception-table-setting.webp', 'Rows of round tables dressed in white linen with gold Chiavari chairs in a reception room'],
+  '/about/': ['about-olseda.webp', 'An Olseda event stylist arranging white floral decorations'],
+  '/how-it-works/': ['hero-table-wide.webp', 'An elegant blue, white and gold table setting prepared for an Olseda event'],
+  '/reviews/': ['hero-table-wide.webp', 'An elegant blue, white and gold table setting prepared for an Olseda event'],
+  '/faq/': ['hero-table-wide.webp', 'An elegant blue, white and gold table setting prepared for an Olseda event']
+};
+
+const ogImageMap = {
+  '/': ['og-home.jpg', 'An elegant blue, white and gold table setting prepared for an Olseda event'],
+  '/services/': ['og-home.jpg', 'An elegant blue, white and gold table setting prepared for Olseda event services'],
+  '/services/event-decoration/': ['og-event-decoration.jpg', 'An emerald green and gold wedding ceremony setup with a floral arch and gold chairs'],
+  '/services/private-catering/': ['og-private-catering.jpg', 'A generous private catering spread prepared by Olseda Events'],
+  '/services/drinks-services/': ['og-drinks.jpg', 'A colourful drinks station with citrus refreshments and event styling'],
+  '/services/kids-experiences/': ['og-kids.jpg', "Colourful children's party bags and thoughtful celebration details"],
+  '/services/rentals/': ['og-rentals.jpg', 'Round tables dressed in white linen with gold Chiavari chairs'],
+  '/about/': ['og-about.jpg', 'An Olseda Events stylist arranging white floral decorations'],
+  '/how-it-works/': ['og-home.jpg', 'An elegant event table styled by Olseda Events'],
+  '/reviews/': ['og-about.jpg', 'An Olseda Events stylist arranging white floral decorations'],
+  '/faq/': ['og-home.jpg', 'An elegant event table styled by Olseda Events'],
+  '/book-your-event/': ['og-home.jpg', 'An elegant event table styled by Olseda Events'],
+  '/privacy-policy/': ['og-home.jpg', 'EventsbyOlseda event styling']
+};
+
+const pageLabels = {
+  '/services/': 'Services',
+  '/services/event-decoration/': 'Event Decoration',
+  '/services/private-catering/': 'Private Catering',
+  '/services/drinks-services/': 'Drinks Services',
+  '/services/kids-experiences/': "Kids' Experiences",
+  '/services/rentals/': 'Event Rentals',
+  '/about/': 'About',
+  '/how-it-works/': 'How It Works',
+  '/reviews/': 'Reviews',
+  '/faq/': 'FAQs',
+  '/book-your-event/': 'Contact',
+  '/privacy-policy/': 'Privacy'
+};
+
+const faqQuestions = [
+  ['Do you provide services across the UK?', 'Yes. Include your venue or postcode so we can discuss the practical details for your event.'],
+  ['Can I book more than one service?', "Yes. You can enquire about decoration, private catering, drinks services, kids' experiences and event rentals together or individually."],
+  ['What information should I include?', 'Share your event type, preferred date, location, expected guest count and the services you are considering.']
+];
+const fullFaqQuestions = [
+  ...faqQuestions,
+  ['Can I call instead of using the form?', `Yes. Call <a class="underline" href="tel:${phoneHref}">${phoneDisplay}</a> to discuss your enquiry.`]
 ];
 
 const nav = [
@@ -54,7 +136,7 @@ function footer() {
   <footer class="border-t border-white/15 bg-black py-10 text-white">
     <div class="shell">
       <div class="grid items-start gap-8 md:grid-cols-[1.2fr_1.5fr_1fr] md:gap-12">
-        <a href="/" class="font-display text-xl text-gold">EventsbyOlseda</a>
+        <div><a href="/" class="font-display text-xl text-gold">EventsbyOlseda</a><p class="mt-3 max-w-xs text-xs leading-6 text-neutral-400">Event styling, private catering and celebration details in Nuneaton and across the UK.</p></div>
         <nav aria-label="Footer navigation" class="grid gap-2.5 text-xs text-neutral-300"><a class="hover:text-white" href="/">Home</a><a class="hover:text-white" href="/services/">Services</a><a class="hover:text-white" href="/about/">About</a><a class="hover:text-white" href="/book-your-event/">Contact</a></nav>
         <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a><address class="not-italic leading-6">210 Edinburgh Road<br>Nuneaton<br>CV10 9FP</address><div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 md:justify-end"><a class="hover:text-white" href="${instagram}" target="_blank" rel="noopener noreferrer">Instagram ${socialHandle}</a><a class="hover:text-white" href="${tiktok}" target="_blank" rel="noopener noreferrer">TikTok ${socialHandle}</a></div></div>
       </div>
@@ -63,27 +145,176 @@ function footer() {
   </footer>`;
 }
 
-function page({ path, title, description, body, robots = 'index, follow', schema = true }) {
+const fullPageTitle = (title) => `${title} | ${siteName}`;
+const absoluteImage = (path) => `${domain}/assets/images/${path}`;
+const stripHtml = (value) => String(value).replace(/<[^>]+>/g, '');
+
+function ogImageFor(path) {
+  const [file, alt] = ogImageMap[path] || ogImageMap['/'];
+  return { url: absoluteImage(`og/${file}`), width: 1200, height: 630, alt };
+}
+
+function breadcrumbsFor(path) {
+  const label = pageLabels[path];
+  if (!label) return [];
+  const home = { name: 'Home', href: '/' };
+  if (path === '/services/') return [home, { name: 'Services', href: '/services/' }];
+  if (path.startsWith('/services/')) return [home, { name: 'Services', href: '/services/' }, { name: label, href: path }];
+  return [home, { name: label, href: path }];
+}
+
+function breadcrumbsHtml(path) {
+  const crumbs = breadcrumbsFor(path);
+  if (!crumbs.length) return '';
+  const items = crumbs.map((crumb, index) => {
+    const last = index === crumbs.length - 1;
+    return `<li class="flex items-center gap-2">${index ? '<span aria-hidden="true" class="text-gold-dark">/</span>' : ''}${last ? `<span aria-current="page" class="text-ink">${esc(crumb.name)}</span>` : `<a class="hover:text-gold-dark" href="${crumb.href}">${esc(crumb.name)}</a>`}</li>`;
+  }).join('');
+  return `<nav class="bg-white" aria-label="Breadcrumb"><div class="shell"><ol class="flex flex-wrap items-center gap-x-2 gap-y-1 py-3 text-[0.63rem] font-bold uppercase tracking-[0.13em] text-muted">${items}</ol></div></nav>`;
+}
+
+const businessNode = {
+  '@type': 'ProfessionalService',
+  '@id': businessId,
+  name: siteName,
+  alternateName,
+  url: `${domain}/`,
+  description: 'Creative event and hospitality company providing event decoration, private catering, drinks services, event rentals and kids\' experiences for celebrations across the UK.',
+  logo: { '@type': 'ImageObject', url: absoluteImage('olseda-logo.webp'), width: 780, height: 380 },
+  image: absoluteImage('og/og-home.jpg'),
+  telephone: phoneDisplay,
+  email,
+  slogan: 'Beautiful moments, thoughtfully created.',
+  address: businessAddress,
+  areaServed: serviceArea,
+  sameAs: [instagram, tiktok],
+  knowsAbout: serviceCatalog.map((service) => service.name),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Event services',
+    itemListElement: serviceCatalog.map((service, index) => ({
+      '@type': 'Offer',
+      position: index + 1,
+      itemOffered: { '@type': 'Service', name: service.name, url: `${domain}${service.path}` }
+    }))
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: phoneDisplay,
+    email,
+    contactType: 'customer service',
+    areaServed: 'GB',
+    availableLanguage: 'English'
+  }
+};
+
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: `${domain}/`,
+  name: siteName,
+  alternateName,
+  inLanguage: 'en-GB',
+  publisher: { '@id': businessId }
+};
+
+function structuredData({ path, title, description, canonical }) {
+  const fullTitle = fullPageTitle(title);
+  const og = ogImageFor(path);
+  const crumbs = breadcrumbsFor(path);
+  const pageType = path === '/about/' ? 'AboutPage'
+    : path === '/book-your-event/' ? 'ContactPage'
+      : path === '/faq/' ? 'FAQPage'
+        : path === '/services/' || path === '/reviews/' ? 'CollectionPage'
+          : 'WebPage';
+  const webPage = {
+    '@type': pageType,
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: fullTitle,
+    description,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': businessId },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: og.url,
+      width: og.width,
+      height: og.height,
+      caption: og.alt
+    }
+  };
+
+  if (crumbs.length) webPage.breadcrumb = { '@id': `${canonical}#breadcrumb` };
+  if (path === '/faq/') {
+    webPage.mainEntity = fullFaqQuestions.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: stripHtml(answer) }
+    }));
+  }
+  if (path === '/services/') {
+    webPage.hasPart = serviceCatalog.map((service) => ({
+      '@type': 'WebPage',
+      name: `${service.name} Services`,
+      url: `${domain}${service.path}`
+    }));
+  }
+
+  const graph = [businessNode, websiteNode, webPage];
+  const service = serviceCatalog.find((item) => item.path === path);
+  if (service) {
+    webPage.mainEntity = { '@id': `${canonical}#service` };
+    graph.push({
+      '@type': 'Service',
+      '@id': `${canonical}#service`,
+      name: service.name,
+      serviceType: service.name,
+      description,
+      url: canonical,
+      provider: { '@id': businessId },
+      areaServed: serviceArea,
+      image: heroImages[path] ? absoluteImage(heroImages[path][0]) : og.url
+    });
+  }
+  if (crumbs.length) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: crumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: `${domain}${crumb.href}`
+      }))
+    });
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+function page({ path, title, description, body, robots = defaultRobots, schema = true }) {
   const canonical = `${domain}${path}`;
-  const jsonLd = schema ? `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Olseda Events',
-    alternateName: 'EventsbyOlseda', url: domain, telephone: phoneHref, email,
-    sameAs: [instagram, tiktok],
-    areaServed: { '@type': 'Country', name: 'United Kingdom' },
-    serviceType: ['Event decoration', 'Private catering', 'Drinks services', "Kids' experiences", 'Event rentals']
-  })}</script>` : '';
+  const fullTitle = fullPageTitle(title);
+  const og = ogImageFor(path);
+  const heroImage = heroImages[path]?.[0];
+  const preloadImage = heroImage ? `<link rel="preload" as="image" href="/assets/images/${heroImage}" fetchpriority="high">` : '';
+  const jsonLd = schema ? `<script type="application/ld+json">${JSON.stringify(structuredData({ path, title, description, canonical }))}</script>` : '';
   return `<!doctype html>
 <html lang="en-GB"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(title)} | Olseda Events</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots}">
-  <link rel="canonical" href="${canonical}"><link rel="icon" href="/assets/images/olseda-logo.webp">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Olseda Events"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${domain}/assets/images/event-table.webp">
-  <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/css/lenis.css?v=${assetVersion}"><link rel="stylesheet" href="/assets/css/site.css?v=${assetVersion}">
+  <title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots}">
+  <meta name="author" content="${siteName}"><meta name="theme-color" content="#101010">
+  <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en-GB" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}">
+  <link rel="icon" href="/assets/images/olseda-logo.webp" type="image/webp">
+  <meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="${siteName}"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${og.url}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="${og.width}"><meta property="og:image:height" content="${og.height}"><meta property="og:image:alt" content="${esc(og.alt)}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(fullTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${og.url}"><meta name="twitter:image:alt" content="${esc(og.alt)}">
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>${preloadImage}<link rel="stylesheet" href="/assets/css/lenis.css?v=${assetVersion}"><link rel="stylesheet" href="/assets/css/site.css?v=${assetVersion}">
   ${jsonLd}
 </head><body>
 ${header(path)}
 <div class="scroll-progress" aria-hidden="true"></div>
-<main id="main-content">${body}</main>
+<main id="main-content">${breadcrumbsHtml(path)}${body}</main>
 ${footer()}
 <script src="/assets/js/lenis.min.js?v=${assetVersion}" defer></script>
 <script src="/assets/js/site.js?v=${assetVersion}" defer></script>
@@ -127,7 +358,7 @@ const pageHero = (kicker, title, intro) => {
   const imageAlt = isCatering ? 'A beautifully presented private catering table with Nigerian dishes, pastries and individual meals' : isDrinks ? 'A festive cocktail table with citrus drinks, bottles, flowers and a mirrored disco ball' : isRentals ? 'Rows of round tables dressed in white linen with gold Chiavari chairs in a reception room' : isDecoration ? 'An emerald green and gold wedding ceremony setup with a floral arch, draped table and gold chairs' : 'Olseda Events celebration detail';
   const [imageWidth, imageHeight] = isCatering ? [2000, 1292] : isDrinks ? [736, 1104] : isRentals ? [736, 1104] : isDecoration ? [736, 1104] : [1672, 941];
   if (kicker === 'Privacy') return `<section class="page-hero page-hero-plain"><div class="shell"><div class="page-hero-copy"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p></div></div></section>`;
-  return `<section class="page-hero page-hero-image"><div class="page-hero-copy" data-reveal><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p><a class="text-link mt-7" href="${kicker === 'Start your enquiry' ? '#enquire' : '/book-your-event/'}">Start an enquiry</a></div><figure class="page-hero-media" data-reveal><img src="/assets/images/${image}" alt="${imageAlt}" width="${imageWidth}" height="${imageHeight}"></figure></section>`;
+  return `<section class="page-hero page-hero-image"><div class="page-hero-copy" data-reveal><p class="kicker">${kicker}</p><h1>${title}</h1><p>${intro}</p><a class="text-link mt-7" href="${kicker === 'Start your enquiry' ? '#enquire' : '/book-your-event/'}">Start an enquiry</a></div><figure class="page-hero-media" data-reveal><img src="/assets/images/${image}" alt="${imageAlt}" width="${imageWidth}" height="${imageHeight}" fetchpriority="high"></figure></section>`;
 };
 
 const serviceCards = () => `<div class="service-list">
@@ -142,17 +373,17 @@ function serviceCard(number, image, alt, title, copy, href) {
   return `<article class="service-card" data-reveal><div class="service-card-image"><img src="/assets/images/${image}" alt="${alt}" width="900" height="700" loading="lazy"></div><div class="service-card-content"><span class="kicker">Service ${number} / 05</span><h3>${title}</h3><p>${copy}</p><a class="text-link" href="${href}">Explore service <span aria-hidden="true">↗</span></a></div></article>`;
 }
 
+function relatedServices(path) {
+  const others = serviceCatalog.filter((service) => service.path !== path);
+  return `<section class="section border-t border-line" aria-labelledby="related-services-title"><div class="shell"><div class="grid items-end gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-16"><div><p class="kicker">Keep exploring</p><h2 id="related-services-title" class="section-title mt-4">More ways we can help.</h2></div><p class="max-w-xl leading-8 text-muted">Bring services together for one coordinated celebration, or explore the part of your event that needs the most attention.</p></div><div class="mt-10 grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">${others.map((service) => `<a class="group grid content-between gap-8 bg-white p-6 transition hover:bg-soft" href="${service.path}"><span class="font-display text-2xl leading-tight group-hover:text-gold-dark">${service.name}</span><span class="grid gap-3"><span class="text-sm leading-6 text-muted">${service.blurb}</span><span class="text-[0.63rem] font-bold uppercase tracking-[0.13em]">Explore service <span aria-hidden="true">↗</span></span></span></a>`).join('')}</div></div></section>`;
+}
+
 const processSection = () => `<section class="section"><div class="shell grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20"><div><p class="kicker">Our process</p><h2 class="section-title mt-4 max-w-[13ch]">From first idea to final detail.</h2><p class="mt-6 max-w-sm leading-8 text-muted">A clear, collaborative path designed to make planning feel considered and straightforward.</p><a class="text-link mt-8" href="/book-your-event/">Start your enquiry</a></div><div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
   ${[['01','Tell us your vision','Share the event, date, location, guest count and services you have in mind.'],['02','Receive a tailored proposal','We shape the details around your occasion rather than forcing a fixed package.'],['03','Confirm the details','We agree the practical arrangements before your event is confirmed.'],['04','We create, you celebrate','Our team brings the agreed experience together for your guests.']].map(([n,t,c]) => `<article class="border-t border-gold pt-4"><span class="kicker">${n}</span><h3 class="mt-8 font-display text-[1.45rem] leading-tight">${t}</h3><p class="mt-4 text-sm leading-7 text-muted">${c}</p></article>`).join('')}
   </div></div></section>`;
 
 const faqSection = (full = false) => {
-  const questions = [
-    ['Do you provide services across the UK?', 'Yes. Include your venue or postcode so we can discuss the practical details for your event.'],
-    ['Can I book more than one service?', "Yes. You can enquire about decoration, private catering, drinks services, kids' experiences and event rentals together or individually."],
-    ['What information should I include?', 'Share your event type, preferred date, location, expected guest count and the services you are considering.'],
-    ...(full ? [['Can I call instead of using the form?', `Yes. Call <a class="underline" href="tel:${phoneHref}">${phoneDisplay}</a> to discuss your enquiry.`]] : [])
-  ];
+  const questions = full ? fullFaqQuestions : faqQuestions;
   return `<section class="section"><div class="shell grid gap-10 lg:grid-cols-[0.75fr_1.25fr]"><div><p class="kicker">Before you enquire</p><h2 class="section-title mt-3">A few useful answers.</h2></div><div class="divide-y divide-line border-y border-line">${questions.map(([q,a]) => `<details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-bold">${q}<span class="text-xl font-normal group-open:rotate-45">+</span></summary><p class="max-w-2xl pt-4 text-sm leading-7 text-muted">${a}</p></details>`).join('')}${full ? '' : '<a class="text-link my-6" href="/faq/">View all FAQs</a>'}</div></div></section>`;
 };
 
@@ -382,11 +613,11 @@ function rentalsOptions() {
   </section>`;
 }
 
-const home = page({ path: '/', title: 'Event Styling, Catering and Experiences Across the UK', description: "Thoughtful event decoration, private catering, drinks services, rentals and kids' experiences for celebrations across the UK.", body: `
+const home = page({ path: '/', title: 'Event Styling, Catering & Hire in Nuneaton', description: "Thoughtful event decoration, private catering, drinks, rentals and kids' experiences for celebrations in Nuneaton and across the UK.", body: `
   <section class="relative min-h-[690px] overflow-hidden bg-black text-white lg:min-h-[760px]">
     <img data-parallax class="hero-image absolute inset-0 h-full w-full object-cover object-center" src="/assets/images/hero-table-wide.webp" alt="An elegant blue, white and gold table setting prepared for an Olseda event" width="1672" height="941" fetchpriority="high">
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.74)_0%,rgba(0,0,0,0.52)_42%,rgba(0,0,0,0.05)_78%)]"></div>
-    <div class="shell relative flex min-h-[690px] items-end pb-20 pt-20 lg:min-h-[760px] lg:items-center lg:pb-12 lg:pt-12"><div class="home-hero-content max-w-[860px] max-md:mx-auto max-md:text-center max-md:[text-wrap:pretty]"><p class="mb-5 text-[0.67rem] font-bold uppercase tracking-[0.25em] text-gold">Olseda Events · United Kingdom</p><h1 class="display-title max-w-[17ch] max-md:mx-auto max-md:[text-wrap:pretty]">Beautiful moments,<br class="hidden lg:block"> thoughtfully created.</h1><p class="mt-7 max-w-lg text-sm leading-7 text-white/90 sm:text-base max-md:mx-auto max-md:max-w-[24ch]">Event styling, catering, drinks, rentals and kids' experiences for celebrations across the UK.</p><div class="mt-9 grid max-w-[420px] grid-cols-1 gap-3 sm:flex sm:max-w-none max-md:mx-auto max-md:max-w-[280px] max-md:text-start"><a class="button-primary" href="/book-your-event/">Plan your event</a><a class="button-secondary text-white" href="tel:${phoneHref}">Call ${phoneDisplay}</a></div></div></div>
+    <div class="shell relative flex min-h-[690px] items-end pb-20 pt-20 lg:min-h-[760px] lg:items-center lg:pb-12 lg:pt-12"><div class="home-hero-content max-w-[860px] max-md:mx-auto max-md:text-center max-md:[text-wrap:pretty]"><p class="mb-5 text-[0.67rem] font-bold uppercase tracking-[0.25em] text-gold">Olseda Events · Nuneaton &amp; across the UK</p><h1 class="display-title max-w-[17ch] max-md:mx-auto max-md:[text-wrap:pretty]">Beautiful events,<br class="hidden lg:block"> thoughtfully created.</h1><p class="mt-7 max-w-lg text-sm leading-7 text-white/90 sm:text-base max-md:mx-auto max-md:max-w-[24ch]">Event styling, catering, drinks, rentals and kids' experiences for celebrations across the UK.</p><div class="mt-9 grid max-w-[420px] grid-cols-1 gap-3 sm:flex sm:max-w-none max-md:mx-auto max-md:max-w-[280px] max-md:text-start"><a class="button-primary" href="/book-your-event/">Plan your event</a><a class="button-secondary text-white" href="tel:${phoneHref}">Call ${phoneDisplay}</a></div></div></div>
     <a href="#services" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-3xl font-extralight text-white" aria-label="Explore services">↓</a>
   </section>
   <section id="services" class="section"><div class="shell"><div class="mb-16 grid items-end gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20"><div><p class="kicker">What we do</p><h2 class="section-title mt-4 max-w-[13ch]">One team, every detail.</h2></div><p class="max-w-2xl leading-8 text-muted">From the first idea to the final guest, we bring styling, flavour and thoughtful experiences together. Choose one service or ask us to coordinate several parts of your celebration.</p></div>${serviceCards()}</div></section>
@@ -396,33 +627,95 @@ const home = page({ path: '/', title: 'Event Styling, Catering and Experiences A
   ${enquirySection()}` });
 
 const serviceData = {
-  '/services/event-decoration/': ['Event decoration','Spaces designed around your celebration.','Creative, customised event styling that brings your vision to life.','event-decoration/calla-lily-ballroom-styling.webp','A ballroom table styled with tall calla lilies, candlelight and gold place settings','Your setting','A considered look for the occasion.','Tell us about your venue, event type, colour ideas and the atmosphere you want to create. We will use those details to shape a tailored decoration proposal.',['Ceremony arches and backdrops','Tablescapes and floral centrepieces','Draping, candles and finishing details','Weddings, birthdays and corporate occasions'],'Discuss your event styling'],
-  '/services/private-catering/': ['Private catering','Food planned for your guests and occasion.','Personalised catering shaped around the event details you share with us.','private-catering/jollof-meal-trays.webp','Rows of individual meal trays filled with jollof rice and generous pieces of meat prepared for a private event','Your menu brief','Start with the practical details.','Share your date, venue, expected guest count and event type. Include dietary or service requirements in your enquiry so they can be discussed as part of the proposal.',['Private celebrations','Weddings and birthdays','Corporate events','Guest and dietary requirements discussed before confirmation'],'Discuss private catering'],
-  '/services/drinks-services/': ['Drinks services','Refreshments that complement the occasion.','Drink arrangements planned as part of your wider event experience.','drinks/whiskey-cocktail-display.webp','Miniature whiskey bottles and cigars presented in cut-glass tumblers for cocktail hour','Your event details','A tailored drinks conversation.','Tell us your event type, date, location and guest count, along with the refreshments you have in mind. We will discuss what fits the occasion and how it connects with your other services.',['Private celebrations','Weddings and birthdays','Corporate occasions','Available alongside styling or catering enquiries'],'Discuss drinks services'],
-  '/services/kids-experiences/': ["Kids' experiences","Thoughtful details for children's celebrations.",'Fun, engaging experiences designed around the children and the occasion.','kids/unique-party-bags.webp',"Colourful children's party bags filled with toys, sweets and creative treats",'Their celebration','Make the younger guests feel included.','Share the age group, event type, location, guest count and ideas you already have. Olseda Events will use your brief to discuss suitable details for the celebration.',["Children's birthdays","Kids' experiences within family celebrations",'Party details and guest treats','Available with decoration or catering enquiries'],"Discuss a kids' experience"],
-  '/services/rentals/': ['Event Rentals','Chairs and tables for your celebration.','Practical chair and table hire to complete your event setup.','rentals/gold-chiavari-table-setting.webp','A round table dressed in white linen surrounded by gold Chiavari chairs','Your setup','Furniture planned around your guest list.','Tell us your event type, date, venue and estimated guest count, along with the chairs and tables you need. Olseda Events will use those details to discuss availability and the practical arrangements for your occasion.',['Adult and kids Chiavari chair hire',"Kids' party tables (seats 6–8)",'Small, medium and kids event bundles','Table linens, chair covers, setup and decor add-ons'],'Discuss event rentals']
+  '/services/event-decoration/': ['Event decoration','Event decoration, designed around you.','Creative, customised event styling that brings your vision to life.','event-decoration/calla-lily-ballroom-styling.webp','A ballroom table styled with tall calla lilies, candlelight and gold place settings','Your setting','A considered look for the occasion.','Tell us about your venue, event type, colour ideas and the atmosphere you want to create. We will use those details to shape a tailored decoration proposal.',['Ceremony arches and backdrops','Tablescapes and floral centrepieces','Draping, candles and finishing details','Weddings, birthdays and corporate occasions'],'Discuss your event styling'],
+  '/services/private-catering/': ['Private catering','Private catering, planned around your guests.','Personalised catering shaped around the event details you share with us.','private-catering/jollof-meal-trays.webp','Rows of individual meal trays filled with jollof rice and generous pieces of meat prepared for a private event','Your menu brief','Start with the practical details.','Share your date, venue, expected guest count and event type. Include dietary or service requirements in your enquiry so they can be discussed as part of the proposal.',['Private celebrations','Weddings and birthdays','Corporate events','Guest and dietary requirements discussed before confirmation'],'Discuss private catering'],
+  '/services/drinks-services/': ['Drinks services','Drinks service, styled for the occasion.','Drink arrangements planned as part of your wider event experience.','drinks/whiskey-cocktail-display.webp','Miniature whiskey bottles and cigars presented in cut-glass tumblers for cocktail hour','Your event details','A tailored drinks conversation.','Tell us your event type, date, location and guest count, along with the refreshments you have in mind. We will discuss what fits the occasion and how it connects with your other services.',['Private celebrations','Weddings and birthdays','Corporate occasions','Available alongside styling or catering enquiries'],'Discuss drinks services'],
+  '/services/kids-experiences/': ["Kids' experiences","Kids' experiences, made memorable.","Fun, engaging experiences designed around the children and the occasion.",'kids/unique-party-bags.webp',"Colourful children's party bags filled with toys, sweets and creative treats",'Their celebration','Make the younger guests feel included.','Share the age group, event type, location, guest count and ideas you already have. Olseda Events will use your brief to discuss suitable details for the celebration.',["Children's birthdays","Kids' experiences within family celebrations",'Party details and guest treats','Available with decoration or catering enquiries'],"Discuss a kids' experience"],
+  '/services/rentals/': ['Event Rentals','Event rentals, ready for your celebration.','Practical chair and table hire to complete your event setup.','rentals/gold-chiavari-table-setting.webp','A round table dressed in white linen surrounded by gold Chiavari chairs','Your setup','Furniture planned around your guest list.','Tell us your event type, date, venue and estimated guest count, along with the chairs and tables you need. Olseda Events will use those details to discuss availability and the practical arrangements for your occasion.',['Adult and kids Chiavari chair hire',"Kids' party tables (seats 6–8)",'Small, medium and kids event bundles','Table linens, chair covers, setup and decor add-ons'],'Discuss event rentals']
+};
+
+const serviceSeo = {
+  '/services/event-decoration/': {
+    title: 'Event Decoration & Styling in Nuneaton',
+    description: 'Creative event decoration and styling for weddings, birthdays and corporate events in Nuneaton and across the UK, from tablescapes to arches.'
+  },
+  '/services/private-catering/': {
+    title: 'Private Catering Services in Nuneaton',
+    description: 'Personalised private catering for weddings, birthdays and celebrations in Nuneaton and across the UK, with generous menus from Olseda Events.'
+  },
+  '/services/drinks-services/': {
+    title: 'Drinks & Cocktail Services in Nuneaton',
+    description: 'Drinks services for weddings, parties and corporate events in Nuneaton and across the UK, from welcome drinks to styled drinks stations.'
+  },
+  '/services/kids-experiences/': {
+    title: "Kids' Party Experiences in Nuneaton",
+    description: "Thoughtful kids' party experiences, treats and activity details for children's celebrations in Nuneaton and across the UK, shaped around your event."
+  },
+  '/services/rentals/': {
+    title: 'Event Rentals in Nuneaton: Chairs & Tables',
+    description: "Event rentals in Nuneaton and across the UK, including adult and kids' Chiavari chairs, party tables, linens and furniture hire."
+  }
 };
 
 const pages = new Map([['/', home]]);
 
-pages.set('/services/', page({ path:'/services/', title:'Event Services', description:"Explore Olseda Events decoration, catering, drinks, rentals and children's experience services across the UK.", body:`${pageHero('Services','One team, every detail.',"Bring decoration, food, drinks, rentals and children's experiences together, or choose the service your event needs most.")}<section class="section"><div class="shell">${serviceCards()}</div></section>${processSection()}${enquirySection()}` }));
+pages.set('/services/', page({ path:'/services/', title:'Event Services in Nuneaton & Across the UK', description:"Explore Olseda Events decoration, catering, drinks, rentals and children's experience services for celebrations in Nuneaton and across the UK.", body:`${pageHero('Services','One team, every detail.',"Bring decoration, food, drinks, rentals and children's experiences together, or choose the service your event needs most.")}<section class="section"><div class="shell">${serviceCards()}</div></section>${processSection()}${enquirySection()}` }));
 
 for (const [path, data] of Object.entries(serviceData)) {
   const [kicker,title,intro,image,alt,subKicker,subTitle,copy,items,cta] = data;
+  const seo = serviceSeo[path];
   const gallery = path === '/services/private-catering/' ? privateCateringGallery() : path === '/services/drinks-services/' ? drinksGallery() : path === '/services/kids-experiences/' ? kidsGallery() : path === '/services/event-decoration/' ? eventDecorationGallery() : '';
   const extra = path === '/services/rentals/' ? rentalsOptions() : '';
-  pages.set(path, page({ path, title: kicker === 'Event Rentals' ? kicker : `${kicker} Services`, description: intro, body:`${pageHero(kicker,title,intro)}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[520px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/${image}" alt="${alt}" width="900" height="1100"></figure><div><p class="kicker">${subKicker}</p><h2 class="section-title mt-3">${subTitle}</h2><p class="mt-6 leading-8 text-muted">${copy}</p><ul class="mt-6 divide-y divide-line border-y border-line text-sm">${items.map(i=>`<li class="py-3">${i}</li>`).join('')}</ul><a class="button-primary mt-8" href="/book-your-event/">${cta}</a></div></div></section>${gallery}${extra}${enquirySection()}` }));
+  pages.set(path, page({ path, title: seo.title, description: seo.description, body:`${pageHero(kicker,title,intro)}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[520px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/${image}" alt="${alt}" width="900" height="1100"></figure><div><p class="kicker">${subKicker}</p><h2 class="section-title mt-3">${subTitle}</h2><p class="mt-6 leading-8 text-muted">${copy}</p><ul class="mt-6 divide-y divide-line border-y border-line text-sm">${items.map(i=>`<li class="py-3">${i}</li>`).join('')}</ul><a class="button-primary mt-8" href="/book-your-event/">${cta}</a></div></div></section>${gallery}${extra}${relatedServices(path)}${enquirySection()}` }));
 }
 
-pages.set('/about/', page({ path:'/about/', title:'About Us', description:'Meet Olseda Events, bringing event styling, hospitality and thoughtful experiences together for celebrations across the UK.', body:`${pageHero('About Us','Celebrations shaped with care.','We bring thoughtful planning, inviting spaces, furniture hire, refreshments and enjoyable experiences together for occasions across the UK.')}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[560px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/about-olseda.webp" alt="An Olseda event stylist arranging white floral decorations" width="900" height="1158"></figure><div><p class="kicker">Our approach</p><h2 class="section-title mt-3">Personal details. One coordinated experience.</h2><p class="mt-6 leading-8 text-muted">Olseda Events is a creative event and hospitality brand specialising in event decoration, drinks services, private catering, event rentals and kids' experiences.</p><p class="mt-4 leading-8 text-muted">From intimate gatherings and private parties to birthdays, weddings, corporate events and children's celebrations, every enquiry begins with the occasion you want to create.</p><a class="button-primary mt-8" href="/book-your-event/">Tell us about your event</a></div></div></section>${processSection()}` }));
+pages.set('/about/', page({ path:'/about/', title:'About Our Event Team', description:'Meet Olseda Events, a creative event and hospitality team bringing styling, private catering, drinks, rentals and kids\' experiences together.', body:`${pageHero('About Us','Celebrations shaped with care.','We bring thoughtful planning, inviting spaces, furniture hire, refreshments and enjoyable experiences together for occasions across the UK.')}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[560px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/about-olseda.webp" alt="An Olseda event stylist arranging white floral decorations" width="900" height="1158"></figure><div><p class="kicker">Our approach</p><h2 class="section-title mt-3">Personal details. One coordinated experience.</h2><p class="mt-6 leading-8 text-muted">Olseda Events is a creative event and hospitality brand specialising in event decoration, drinks services, private catering, event rentals and kids' experiences.</p><p class="mt-4 leading-8 text-muted">From intimate gatherings and private parties to birthdays, weddings, corporate events and children's celebrations, every enquiry begins with the occasion you want to create.</p><a class="button-primary mt-8" href="/book-your-event/">Tell us about your event</a></div></div></section>${processSection()}` }));
 
-pages.set('/how-it-works/', page({ path:'/how-it-works/', title:'How It Works', description:'See how Olseda Events turns your event brief into a tailored celebration.', body:`${pageHero('How it works','A clear path to your celebration.','Start with the details you know. We will use them to discuss the right services and next steps for your event.')}${processSection()}${enquirySection()}` }));
-pages.set('/faq/', page({ path:'/faq/', title:'Frequently Asked Questions', description:'Answers about booking Olseda Events services, locations and event information.', body:`${pageHero('Frequently asked questions','Questions before you enquire?','These answers cover the information confirmed for launch. Tell us about your event if your question is not listed.')}${faqSection(true)}${enquirySection()}` }));
-pages.set('/reviews/', page({ path:'/reviews/', title:'Customer Reviews', description:'Read current EventsbyOlseda customer feedback on Google.', body:`${pageHero('Client feedback','Feedback you can verify.','Visit the EventsbyOlseda Google profile to read current customer reviews at source.')}<section class="section"><div class="shell"><a class="button-primary" href="${googleReviews}" target="_blank" rel="noopener noreferrer">Read Google reviews</a></div></section>${enquirySection()}` }));
-pages.set('/book-your-event/', page({ path:'/book-your-event/', title:'Book Your Event', description:'Tell Olseda Events about your celebration and request a tailored event proposal.', body:`${enquiryHero()}${enquirySection()}` }));
-pages.set('/privacy-policy/', page({ path:'/privacy-policy/', title:'Privacy Notice', description:'How Olseda Events handles information submitted through this website.', body:`${pageHero('Privacy','How we handle your information.','This notice explains how enquiry details are used when you contact Olseda Events.')}<section class="section"><div class="shell max-w-4xl space-y-8 leading-8 text-muted"><div><h2 class="font-display text-2xl text-ink">Information you provide</h2><p class="mt-3">When you enquire, you may provide your name, email address, telephone number and details about your event. Olseda Events uses this information to respond to your request and discuss its services.</p></div><div><h2 class="font-display text-2xl text-ink">Sharing and retention</h2><p class="mt-3">Your information should only be shared with service providers needed to operate the website or respond to your enquiry. Enquiry details should be retained only as long as reasonably required for those purposes and applicable legal obligations.</p></div><div><h2 class="font-display text-2xl text-ink">Contact</h2><p class="mt-3">For questions about your information, email <a class="underline text-ink" href="mailto:${email}">${email}</a>.</p></div></div></section>` }));
+pages.set('/how-it-works/', page({ path:'/how-it-works/', title:'How It Works', description:'See how Olseda Events works, from your first enquiry and tailored proposal to confirming the details and bringing your celebration to life.', body:`${pageHero('How it works','A clear path to your celebration.','Start with the details you know. We will use them to discuss the right services and next steps for your event.')}${processSection()}${enquirySection()}` }));
+pages.set('/faq/', page({ path:'/faq/', title:'Frequently Asked Questions', description:'Answers about Olseda Events services, booking, locations, guest counts and the information to include in your event enquiry.', body:`${pageHero('Frequently asked questions','Questions before you enquire?','These answers cover the information confirmed for launch. Tell us about your event if your question is not listed.')}${faqSection(true)}${enquirySection()}` }));
+pages.set('/reviews/', page({ path:'/reviews/', title:'Customer Reviews', description:'Read verified customer feedback for EventsbyOlseda on Google and learn what clients say about their events and service.', body:`${pageHero('Client feedback','Feedback you can verify.','Visit the EventsbyOlseda Google profile to read current customer reviews at source.')}<section class="section"><div class="shell"><a class="button-primary" href="${googleReviews}" target="_blank" rel="noopener noreferrer">Read Google reviews</a></div></section>${enquirySection()}` }));
+pages.set('/book-your-event/', page({ path:'/book-your-event/', title:'Book Your Event', description:'Tell Olseda Events about your celebration and request a tailored proposal for event styling, catering, drinks, rentals or kids\' experiences.', body:`${enquiryHero()}${enquirySection()}` }));
+pages.set('/privacy-policy/', page({ path:'/privacy-policy/', title:'Privacy Notice', description:'Learn how Olseda Events collects, uses and retains the information you submit through website enquiries.', body:`${pageHero('Privacy','How we handle your information.','This notice explains how enquiry details are used when you contact Olseda Events.')}<section class="section"><div class="shell max-w-4xl space-y-8 leading-8 text-muted"><div><h2 class="font-display text-2xl text-ink">Information you provide</h2><p class="mt-3">When you enquire, you may provide your name, email address, telephone number and details about your event. Olseda Events uses this information to respond to your request and discuss its services.</p></div><div><h2 class="font-display text-2xl text-ink">Sharing and retention</h2><p class="mt-3">Your information should only be shared with service providers needed to operate the website or respond to your enquiry. Enquiry details should be retained only as long as reasonably required for those purposes and applicable legal obligations.</p></div><div><h2 class="font-display text-2xl text-ink">Contact</h2><p class="mt-3">For questions about your information, email <a class="underline text-ink" href="mailto:${email}">${email}</a>.</p></div></div></section>` }));
 
 const notFound = page({ path:'/404.html', title:'Page Not Found', description:'The requested page could not be found.', robots:'noindex, follow', schema:false, body:`<section class="section min-h-[55vh]"><div class="shell"><p class="kicker">404</p><h1 class="display-title mt-4">This page could not be found.</h1><p class="mt-5 text-muted">The link may have changed or the page may no longer exist.</p><a class="button-primary mt-8" href="/">Return home</a></div></section>` });
+
+function sitemapImagesFor(route) {
+  const images = [];
+  const seen = new Set();
+  const add = (path, caption) => {
+    if (seen.has(path)) return;
+    seen.add(path);
+    images.push({ path, caption });
+  };
+  const hero = heroImages[route];
+  if (hero) add(hero[0], hero[1]);
+
+  if (route === '/') {
+    add('event-decoration/black-gold-banquet-table.webp', 'Elegant event table styling by Olseda Events');
+    add('private-catering/jollof-meal-trays.webp', 'Private event catering prepared by Olseda Events');
+    add('kids-experiences.webp', "Kids' party experience details by Olseda Events");
+  }
+  if (route === '/services/') {
+    serviceCatalog.forEach((service) => add(service.cardImage, `${service.name} by Olseda Events`));
+  }
+  if (route === '/services/private-catering/') {
+    privateCateringImages.forEach(([src, alt]) => add(`private-catering/${src}`, alt));
+  }
+  if (route === '/services/drinks-services/') {
+    drinksImages.forEach(([src, alt]) => add(`drinks/${src}`, alt));
+  }
+  if (route === '/services/kids-experiences/') {
+    kidsImages.forEach(([src, alt]) => add(`kids/${src}`, alt));
+  }
+  if (route === '/services/event-decoration/') {
+    eventDecorationImages.forEach(([src, alt]) => add(`event-decoration/${src}`, alt));
+  }
+  if (route === '/services/rentals/') {
+    add('rentals/gold-chiavari-table-setting.webp', 'Gold Chiavari chairs and a round table set for an event');
+    add('rentals/rental-options.webp', 'EventsbyOlseda chair and table rental options');
+  }
+  return images;
+}
 
 await rm(out, { recursive: true, force: true });
 await mkdir(join(out, 'assets/css'), { recursive: true });
@@ -439,7 +732,12 @@ for (const [route, html] of pages) {
   await writeFile(target, html);
 }
 await writeFile(join(out, '404.html'), notFound);
-await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
-await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${domain}${route}</loc><lastmod>2026-10-16</lastmod></url>`).join('')}</urlset>\n`);
+await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${domain}/sitemap.xml\n`);
+const sitemapUrls = routes.map((route) => {
+  const priority = route === '/' ? '1.0' : route === '/services/' ? '0.9' : route.startsWith('/services/') ? '0.8' : ['/about/', '/book-your-event/'].includes(route) ? '0.7' : '0.5';
+  const images = sitemapImagesFor(route).map((image) => `<image:image><image:loc>${esc(`${domain}/assets/images/${image.path}`)}</image:loc><image:caption>${esc(image.caption)}</image:caption></image:image>`).join('');
+  return `<url><loc>${domain}${route}</loc><lastmod>${buildDate}</lastmod><changefreq>${route.startsWith('/services/') ? 'monthly' : 'yearly'}</changefreq><priority>${priority}</priority>${images}</url>`;
+}).join('');
+await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${sitemapUrls}</urlset>\n`);
 
 console.log(`Generated ${pages.size + 1} HTML pages in ${out}`);

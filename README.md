@@ -40,10 +40,13 @@ Test the chosen endpoint and update the privacy notice with the provider before 
 
 The build generates:
 
-- Thirteen crawlable public routes and a custom 404 page
-- Unique titles, descriptions, canonical URLs and one H1 per page
-- Open Graph metadata and service schema
-- `robots.txt` and `sitemap.xml`
+- Thirteen crawlable public routes and a custom `noindex` 404 page
+- Unique, keyword-led titles and descriptions, canonical URLs, hreflang and one H1 per page
+- A complete schema graph: `ProfessionalService` with verified address and service area, `WebSite`, page-specific `WebPage` types, `Service`, `BreadcrumbList` and `FAQPage`
+- Visible breadcrumb navigation and related-service links for stronger internal linking
+- Page-specific 1200×630 JPEG Open Graph and Twitter preview images
+- `robots.txt` and an XML sitemap with `lastmod`, priorities and image entries
+- LCP image preloads, font preloads and `fetchpriority` hints
 - Accessible navigation, form labels, focus states and reduced-motion support
 
 Upload the **contents** of `dist/site/` to the document root of any static host. HTTPS and clean directory URLs must be enabled. The project can be hosted on Cloudflare Pages, Netlify, GitHub Pages with a custom-domain-compatible path setup, or ordinary static web hosting.

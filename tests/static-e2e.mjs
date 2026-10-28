@@ -17,7 +17,7 @@ try {
   page.on('response', (response) => { if (response.status() >= 400) errors.push(`http ${response.status()}: ${response.url()}`); });
 
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
-  await page.getByRole('heading', { level: 1, name: 'Beautiful moments, thoughtfully created.' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Beautiful events, thoughtfully created.' }).waitFor();
   assert.equal(await page.locator('h1').count(), 1);
   assert.ok(await page.locator(`a[href="tel:+447523288220"]`).count() >= 1);
   assert.equal(await page.locator('footer a[href*="eventsbyolseda.com"]').count(), 0);
