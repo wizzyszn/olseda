@@ -61,18 +61,18 @@ const heroImages = {
 };
 
 const ogImageMap = {
-  '/': ['og-home.jpg', 'An elegant blue, white and gold table setting prepared for an Olseda event'],
-  '/services/': ['og-home.jpg', 'An elegant blue, white and gold table setting prepared for Olseda event services'],
-  '/services/event-decoration/': ['og-event-decoration.jpg', 'An emerald green and gold wedding ceremony setup with a floral arch and gold chairs'],
-  '/services/private-catering/': ['og-private-catering.jpg', 'A generous private catering spread prepared by Olseda Events'],
-  '/services/drinks-services/': ['og-drinks.jpg', 'A colourful drinks station with citrus refreshments and event styling'],
-  '/services/kids-experiences/': ['og-kids.jpg', "Colourful children's party bags and thoughtful celebration details"],
-  '/services/rentals/': ['og-rentals.jpg', 'Round tables dressed in white linen with gold Chiavari chairs'],
-  '/about/': ['og-about.jpg', 'An Olseda Events stylist arranging white floral decorations'],
-  '/how-it-works/': ['og-home.jpg', 'An elegant event table styled by Olseda Events'],
-  '/reviews/': ['og-about.jpg', 'An Olseda Events stylist arranging white floral decorations'],
-  '/faq/': ['og-home.jpg', 'An elegant event table styled by Olseda Events'],
-  '/book-your-event/': ['og-home.jpg', 'An elegant event table styled by Olseda Events'],
+  '/': ['og-home.jpg', 'Event decor and party catering table setting by Olseda Events in Nuneaton'],
+  '/services/': ['og-home.jpg', 'Party decor and event catering services by Olseda Events'],
+  '/services/event-decoration/': ['og-event-decoration.jpg', 'Wedding decor with an emerald green and gold ceremony arch styled by Olseda Events'],
+  '/services/private-catering/': ['og-private-catering.jpg', 'Party catering spread prepared by Olseda Events, a trusted event caterer'],
+  '/services/drinks-services/': ['og-drinks.jpg', 'Party drinks station with citrus refreshments and event styling'],
+  '/services/kids-experiences/': ['og-kids.jpg', "Colourful children's party bags and celebration details"],
+  '/services/rentals/': ['og-rentals.jpg', 'Round tables dressed in white linen with gold Chiavari chairs for event hire'],
+  '/about/': ['og-about.jpg', 'An Olseda Events stylist arranging event decor with white floral decorations'],
+  '/how-it-works/': ['og-home.jpg', 'An elegant event decor table styled by Olseda Events'],
+  '/reviews/': ['og-about.jpg', 'An Olseda Events stylist arranging party decor'],
+  '/faq/': ['og-home.jpg', 'Event decor table styled by Olseda Events'],
+  '/book-your-event/': ['og-home.jpg', 'Book your event caterer and party decor specialist — Olseda Events'],
   '/privacy-policy/': ['og-home.jpg', 'EventsbyOlseda event styling']
 };
 
@@ -89,6 +89,21 @@ const pageLabels = {
   '/faq/': 'FAQs',
   '/book-your-event/': 'Contact',
   '/privacy-policy/': 'Privacy'
+};
+
+const pageKeywords = {
+  '/': 'Party decor, Event decor, Event caterer, Party catering, Event decoration, Event styling, Nuneaton events',
+  '/services/': 'Event decor, Party decor, Event caterer, Party catering, Drinks services, Kids party experiences, Event rentals, Nuneaton',
+  '/services/event-decoration/': 'Event decor, Party decor, Wedding decor, Birthday decor, Event styling, Tablescape styling, Backdrop hire, Nuneaton',
+  '/services/private-catering/': 'Event caterer, Party caterer, Party catering, Private catering, Wedding catering, Birthday catering, Nuneaton',
+  '/services/drinks-services/': 'Party drinks, Cocktail service, Mocktail bar, Drinks station, Wedding drinks, Nuneaton',
+  '/services/kids-experiences/': "Kids party decor, Children's party bags, Kids party experience, Birthday party favours, Nuneaton",
+  '/services/rentals/': 'Event rentals, Chair hire, Table hire, Chiavari chairs, Event furniture hire, Party hire Nuneaton',
+  '/about/': 'Event caterer, Event decor, Party decor, Party caterer, Olseda Events Nuneaton',
+  '/how-it-works/': 'Event planning, Event decor booking, Catering quote, Party decor planning, Nuneaton',
+  '/reviews/': 'Olseda Events reviews, Event caterer reviews, Party decor feedback',
+  '/faq/': 'Event decor FAQ, Event catering questions, Party caterer UK, Hire Chiavari chairs Nuneaton',
+  '/book-your-event/': 'Book event caterer, Hire party decor, Event catering quote, Party decorator Nuneaton'
 };
 
 const faqQuestions = [
@@ -132,13 +147,15 @@ function header(path) {
 }
 
 function footer() {
+  const instagramIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`;
+  const tiktokIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.51a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.18z"/></svg>`;
   return `
   <footer class="border-t border-white/15 bg-black py-10 text-white">
     <div class="shell">
       <div class="grid items-start gap-8 md:grid-cols-[1.2fr_1.5fr_1fr] md:gap-12">
         <div><a href="/" class="font-display text-xl text-gold">EventsbyOlseda</a><p class="mt-3 max-w-xs text-xs leading-6 text-neutral-400">Event styling, private catering and celebration details in Nuneaton and across the UK.</p></div>
         <nav aria-label="Footer navigation" class="grid gap-2.5 text-xs text-neutral-300"><a class="hover:text-white" href="/">Home</a><a class="hover:text-white" href="/services/">Services</a><a class="hover:text-white" href="/about/">About</a><a class="hover:text-white" href="/book-your-event/">Contact</a></nav>
-        <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a><address class="not-italic leading-6">210 Edinburgh Road<br>Nuneaton<br>CV10 9FP</address><div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 md:justify-end"><a class="hover:text-white" href="${instagram}" target="_blank" rel="noopener noreferrer">Instagram ${socialHandle}</a><a class="hover:text-white" href="${tiktok}" target="_blank" rel="noopener noreferrer">TikTok ${socialHandle}</a></div></div>
+        <div class="grid gap-2 text-xs text-neutral-300 md:text-right"><a class="hover:text-white" href="tel:${phoneHref}">${phoneDisplay}</a><a class="break-all hover:text-white" href="mailto:${email}">${email}</a><div class="mt-3 flex items-center gap-4 md:justify-end"><a class="text-neutral-400 transition hover:text-white" href="${instagram}" target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram">${instagramIcon}</a><a class="text-neutral-400 transition hover:text-white" href="${tiktok}" target="_blank" rel="noopener noreferrer" aria-label="Follow on TikTok">${tiktokIcon}</a></div></div>
       </div>
       <div class="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-[0.68rem] text-neutral-500"><span>© ${new Date().getUTCFullYear()} Olseda Events. All rights reserved.</span><a href="/privacy-policy/" class="hover:text-white">Privacy</a></div>
     </div>
@@ -175,11 +192,12 @@ function breadcrumbsHtml(path) {
 
 const businessNode = {
   '@type': 'ProfessionalService',
+  additionalType: 'https://schema.org/CateringService',
   '@id': businessId,
   name: siteName,
   alternateName,
   url: `${domain}/`,
-  description: 'Creative event and hospitality company providing event decoration, private catering, drinks services, event rentals and kids\' experiences for celebrations across the UK.',
+  description: 'Nuneaton event caterer and party decor specialist providing event decor, party catering, wedding decor, birthday decor, drinks services, event rentals and kids\' experiences for celebrations across the UK.',
   logo: { '@type': 'ImageObject', url: absoluteImage('olseda-logo.webp'), width: 780, height: 380 },
   image: absoluteImage('og/og-home.jpg'),
   telephone: phoneDisplay,
@@ -188,7 +206,7 @@ const businessNode = {
   address: businessAddress,
   areaServed: serviceArea,
   sameAs: [instagram, tiktok],
-  knowsAbout: serviceCatalog.map((service) => service.name),
+  knowsAbout: [...serviceCatalog.map((service) => service.name), 'Party Decor', 'Event Decor', 'Event Caterer', 'Party Caterer', 'Event Catering', 'Party Catering', 'Wedding Decor', 'Birthday Decor'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Event services',
@@ -300,10 +318,11 @@ function page({ path, title, description, body, robots = defaultRobots, schema =
   const heroImage = heroImages[path]?.[0];
   const preloadImage = heroImage ? `<link rel="preload" as="image" href="/assets/images/${heroImage}" fetchpriority="high">` : '';
   const jsonLd = schema ? `<script type="application/ld+json">${JSON.stringify(structuredData({ path, title, description, canonical }))}</script>` : '';
+  const keywords = pageKeywords[path] || 'Party decor, Event decor, Event caterer, Olseda Events';
   return `<!doctype html>
 <html lang="en-GB"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots}">
+  <title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><meta name="keywords" content="${esc(keywords)}"><meta name="robots" content="${robots}">
   <meta name="author" content="${siteName}"><meta name="theme-color" content="#101010">
   <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en-GB" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}">
   <link rel="icon" href="/assets/images/olseda-logo.webp" type="image/webp">
@@ -613,7 +632,7 @@ function rentalsOptions() {
   </section>`;
 }
 
-const home = page({ path: '/', title: 'Event Styling, Catering & Hire in Nuneaton', description: "Thoughtful event decoration, private catering, drinks, rentals and kids' experiences for celebrations in Nuneaton and across the UK.", body: `
+const home = page({ path: '/', title: 'Event Decor, Party Catering & Hire in Nuneaton', description: "Party decor, event catering, drinks, rentals and kids' experiences from a trusted event caterer in Nuneaton and across the UK.", body: `
   <section class="relative min-h-[690px] overflow-hidden bg-black text-white lg:min-h-[760px]">
     <img data-parallax class="hero-image absolute inset-0 h-full w-full object-cover object-center" src="/assets/images/hero-table-wide.webp" alt="An elegant blue, white and gold table setting prepared for an Olseda event" width="1672" height="941" fetchpriority="high">
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.74)_0%,rgba(0,0,0,0.52)_42%,rgba(0,0,0,0.05)_78%)]"></div>
@@ -636,16 +655,16 @@ const serviceData = {
 
 const serviceSeo = {
   '/services/event-decoration/': {
-    title: 'Event Decoration & Styling in Nuneaton',
-    description: 'Creative event decoration and styling for weddings, birthdays and corporate events in Nuneaton and across the UK, from tablescapes to arches.'
+    title: 'Event Decor & Party Decoration in Nuneaton',
+    description: 'Event decor and party decoration for weddings, birthdays and corporate events in Nuneaton and across the UK — wedding decor, birthday decor, tablescapes and arches.'
   },
   '/services/private-catering/': {
-    title: 'Private Catering Services in Nuneaton',
-    description: 'Personalised private catering for weddings, birthdays and celebrations in Nuneaton and across the UK, with generous menus from Olseda Events.'
+    title: 'Event Caterer & Party Catering in Nuneaton',
+    description: 'Trusted event caterer for weddings, birthdays and celebrations in Nuneaton and across the UK — party catering with generous menus from Olseda Events.'
   },
   '/services/drinks-services/': {
-    title: 'Drinks & Cocktail Services in Nuneaton',
-    description: 'Drinks services for weddings, parties and corporate events in Nuneaton and across the UK, from welcome drinks to styled drinks stations.'
+    title: 'Party Drinks & Event Cocktail Services in Nuneaton',
+    description: 'Party drinks and cocktail services for weddings, celebrations and corporate events in Nuneaton and across the UK, from welcome drinks to styled stations.'
   },
   '/services/kids-experiences/': {
     title: "Kids' Party Experiences in Nuneaton",
@@ -659,7 +678,7 @@ const serviceSeo = {
 
 const pages = new Map([['/', home]]);
 
-pages.set('/services/', page({ path:'/services/', title:'Event Services in Nuneaton & Across the UK', description:"Explore Olseda Events decoration, catering, drinks, rentals and children's experience services for celebrations in Nuneaton and across the UK.", body:`${pageHero('Services','One team, every detail.',"Bring decoration, food, drinks, rentals and children's experiences together, or choose the service your event needs most.")}<section class="section"><div class="shell">${serviceCards()}</div></section>${processSection()}${enquirySection()}` }));
+pages.set('/services/', page({ path:'/services/', title:'Party Decor, Event Catering & Hire Services in Nuneaton', description:"Event decor, party catering, drinks, rentals and children's experiences from a professional event caterer in Nuneaton and across the UK.", body:`${pageHero('Services','One team, every detail.',"Bring decoration, food, drinks, rentals and children's experiences together, or choose the service your event needs most.")}<section class="section"><div class="shell">${serviceCards()}</div></section>${processSection()}${enquirySection()}` }));
 
 for (const [path, data] of Object.entries(serviceData)) {
   const [kicker,title,intro,image,alt,subKicker,subTitle,copy,items,cta] = data;
@@ -669,12 +688,12 @@ for (const [path, data] of Object.entries(serviceData)) {
   pages.set(path, page({ path, title: seo.title, description: seo.description, body:`${pageHero(kicker,title,intro)}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[520px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/${image}" alt="${alt}" width="900" height="1100"></figure><div><p class="kicker">${subKicker}</p><h2 class="section-title mt-3">${subTitle}</h2><p class="mt-6 leading-8 text-muted">${copy}</p><ul class="mt-6 divide-y divide-line border-y border-line text-sm">${items.map(i=>`<li class="py-3">${i}</li>`).join('')}</ul><a class="button-primary mt-8" href="/book-your-event/">${cta}</a></div></div></section>${gallery}${extra}${relatedServices(path)}${enquirySection()}` }));
 }
 
-pages.set('/about/', page({ path:'/about/', title:'About Our Event Team', description:'Meet Olseda Events, a creative event and hospitality team bringing styling, private catering, drinks, rentals and kids\' experiences together.', body:`${pageHero('About Us','Celebrations shaped with care.','We bring thoughtful planning, inviting spaces, furniture hire, refreshments and enjoyable experiences together for occasions across the UK.')}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[560px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/about-olseda.webp" alt="An Olseda event stylist arranging white floral decorations" width="900" height="1158"></figure><div><p class="kicker">Our approach</p><h2 class="section-title mt-3">Personal details. One coordinated experience.</h2><p class="mt-6 leading-8 text-muted">Olseda Events is a creative event and hospitality brand specialising in event decoration, drinks services, private catering, event rentals and kids' experiences.</p><p class="mt-4 leading-8 text-muted">From intimate gatherings and private parties to birthdays, weddings, corporate events and children's celebrations, every enquiry begins with the occasion you want to create.</p><a class="button-primary mt-8" href="/book-your-event/">Tell us about your event</a></div></div></section>${processSection()}` }));
+pages.set('/about/', page({ path:'/about/', title:'About Olseda Events — Event Decor & Party Caterer', description:'Meet Olseda Events, a Nuneaton event caterer and party decor specialist bringing event styling, private catering, drinks, rentals and kids\' experiences together for celebrations across the UK.', body:`${pageHero('About Us','Celebrations shaped with care.','We bring thoughtful planning, inviting spaces, furniture hire, refreshments and enjoyable experiences together for occasions across the UK.')}<section class="section"><div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-20"><figure class="h-[560px] overflow-hidden rounded-lg"><img class="h-full w-full object-cover" src="/assets/images/about-olseda.webp" alt="An Olseda event stylist arranging white floral decorations" width="900" height="1158"></figure><div><p class="kicker">Our approach</p><h2 class="section-title mt-3">Personal details. One coordinated experience.</h2><p class="mt-6 leading-8 text-muted">Olseda Events is a creative event and hospitality brand specialising in event decoration, drinks services, private catering, event rentals and kids' experiences.</p><p class="mt-4 leading-8 text-muted">From intimate gatherings and private parties to birthdays, weddings, corporate events and children's celebrations, every enquiry begins with the occasion you want to create.</p><a class="button-primary mt-8" href="/book-your-event/">Tell us about your event</a></div></div></section>${processSection()}` }));
 
 pages.set('/how-it-works/', page({ path:'/how-it-works/', title:'How It Works', description:'See how Olseda Events works, from your first enquiry and tailored proposal to confirming the details and bringing your celebration to life.', body:`${pageHero('How it works','A clear path to your celebration.','Start with the details you know. We will use them to discuss the right services and next steps for your event.')}${processSection()}${enquirySection()}` }));
 pages.set('/faq/', page({ path:'/faq/', title:'Frequently Asked Questions', description:'Answers about Olseda Events services, booking, locations, guest counts and the information to include in your event enquiry.', body:`${pageHero('Frequently asked questions','Questions before you enquire?','These answers cover the information confirmed for launch. Tell us about your event if your question is not listed.')}${faqSection(true)}${enquirySection()}` }));
 pages.set('/reviews/', page({ path:'/reviews/', title:'Customer Reviews', description:'Read verified customer feedback for EventsbyOlseda on Google and learn what clients say about their events and service.', body:`${pageHero('Client feedback','Feedback you can verify.','Visit the EventsbyOlseda Google profile to read current customer reviews at source.')}<section class="section"><div class="shell"><a class="button-primary" href="${googleReviews}" target="_blank" rel="noopener noreferrer">Read Google reviews</a></div></section>${enquirySection()}` }));
-pages.set('/book-your-event/', page({ path:'/book-your-event/', title:'Book Your Event', description:'Tell Olseda Events about your celebration and request a tailored proposal for event styling, catering, drinks, rentals or kids\' experiences.', body:`${enquiryHero()}${enquirySection()}` }));
+pages.set('/book-your-event/', page({ path:'/book-your-event/', title:'Book Your Event', description:'Contact Olseda Events, your Nuneaton event caterer and party decor specialist. Request a tailored proposal for event decor, catering, drinks, rentals or kids\' experiences.', body:`${enquiryHero()}${enquirySection()}` }));
 pages.set('/privacy-policy/', page({ path:'/privacy-policy/', title:'Privacy Notice', description:'Learn how Olseda Events collects, uses and retains the information you submit through website enquiries.', body:`${pageHero('Privacy','How we handle your information.','This notice explains how enquiry details are used when you contact Olseda Events.')}<section class="section"><div class="shell max-w-4xl space-y-8 leading-8 text-muted"><div><h2 class="font-display text-2xl text-ink">Information you provide</h2><p class="mt-3">When you enquire, you may provide your name, email address, telephone number and details about your event. Olseda Events uses this information to respond to your request and discuss its services.</p></div><div><h2 class="font-display text-2xl text-ink">Sharing and retention</h2><p class="mt-3">Your information should only be shared with service providers needed to operate the website or respond to your enquiry. Enquiry details should be retained only as long as reasonably required for those purposes and applicable legal obligations.</p></div><div><h2 class="font-display text-2xl text-ink">Contact</h2><p class="mt-3">For questions about your information, email <a class="underline text-ink" href="mailto:${email}">${email}</a>.</p></div></div></section>` }));
 
 const notFound = page({ path:'/404.html', title:'Page Not Found', description:'The requested page could not be found.', robots:'noindex, follow', schema:false, body:`<section class="section min-h-[55vh]"><div class="shell"><p class="kicker">404</p><h1 class="display-title mt-4">This page could not be found.</h1><p class="mt-5 text-muted">The link may have changed or the page may no longer exist.</p><a class="button-primary mt-8" href="/">Return home</a></div></section>` });
@@ -691,8 +710,8 @@ function sitemapImagesFor(route) {
   if (hero) add(hero[0], hero[1]);
 
   if (route === '/') {
-    add('event-decoration/black-gold-banquet-table.webp', 'Elegant event table styling by Olseda Events');
-    add('private-catering/jollof-meal-trays.webp', 'Private event catering prepared by Olseda Events');
+    add('event-decoration/black-gold-banquet-table.webp', 'Elegant event decor and party table styling by Olseda Events');
+    add('private-catering/jollof-meal-trays.webp', 'Party catering trays prepared by Olseda Events, a Nuneaton event caterer');
     add('kids-experiences.webp', "Kids' party experience details by Olseda Events");
   }
   if (route === '/services/') {
