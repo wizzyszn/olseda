@@ -31,7 +31,6 @@ try {
   assert.equal(await page.locator('img[src$="private-catering/jollof-meal-trays.webp"]').count(), 1);
   assert.equal(await page.locator('img[src$="event-decoration/black-gold-banquet-table.webp"]').count(), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-  assert.ok(await page.evaluate(() => document.documentElement.classList.contains('lenis')), 'Lenis should initialise');
   const headerCta = page.locator('header .button-primary').first();
   assert.deepEqual(await headerCta.evaluate((element) => {
     const style = getComputedStyle(element);
@@ -45,7 +44,7 @@ try {
   await page.screenshot({ path: '/tmp/olseda-home-desktop-viewport.png' });
   await page.locator('a[href="#services"]').click();
   await page.waitForFunction(() => Math.abs(document.querySelector('#services').getBoundingClientRect().top) < 15);
-  assert.notEqual(await page.locator('.scroll-progress').evaluate((element) => element.style.transform), 'scaleX(0)');
+  assert.equal(await page.evaluate(() => location.hash), '#services');
   const desktopHeight = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < desktopHeight; y += 700) {
     await page.evaluate((position) => window.scrollTo(0, position), y);
@@ -197,21 +196,26 @@ try {
   await decorationLightbox.waitFor({ state: 'hidden' });
 
   await page.goto(`${baseUrl}/book-your-event/`, { waitUntil: 'networkidle' });
-  const enquiryHero = page.locator('.enquiry-hero');
+  const enquiryHero = page.locator('#enquire');
   await enquiryHero.waitFor();
   assert.equal(await page.locator('.page-hero-media').count(), 0);
-  assert.equal(await enquiryHero.getByRole('heading', { level: 1, name: 'Let’s plan something memorable.' }).count(), 1);
-  assert.equal(await enquiryHero.getByRole('link', { name: 'Start an enquiry' }).getAttribute('href'), '#enquire');
+  assert.equal(await enquiryHero.getByRole('heading', { level: 1, name: 'Tell us about your event.' }).count(), 1);
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.equal(await page.locator('[data-enquiry-form]').count(), 1);
   assert.equal(await enquiryHero.getByRole('link', { name: /Call \+44/ }).getAttribute('href'), 'tel:+447523288220');
   await page.screenshot({ path: '/tmp/olseda-book-desktop-viewport.png' });
   const form = page.locator('[data-enquiry-form]');
+  await form.locator('[name="event_type"]').selectOption({ label: 'Private celebration' });
+  await form.locator('[name="venue_or_postcode"]').fill('London SW1A 1AA');
+  await form.locator('[data-wizard-next]').click();
+  await form.locator('[name="services"]').first().check();
+  await form.locator('[name="event_details"]').fill('A private dinner with event styling and catering.');
+  await form.locator('[data-wizard-next]').click();
   await form.locator('[name="full_name"]').fill('Website QA');
   await form.locator('[name="email"]').fill('qa@example.com');
   await form.locator('[name="phone"]').fill('+44 7700 900123');
-  await form.locator('[name="event_type"]').selectOption({ label: 'Private celebration' });
-  await form.locator('[name="venue_or_postcode"]').fill('London SW1A 1AA');
-  await form.locator('[name="services"]').first().check();
-  await form.locator('[name="event_details"]').fill('A private dinner with event styling and catering.');
+  await form.locator('[data-wizard-next]').click();
+  assert.match(await form.locator('[data-wizard-review]').innerText(), /Website QA/);
   await form.locator('[name="privacy_consent"]').check();
   await form.evaluate((element) => { element.dataset.endpoint = '/api/test-enquiry'; });
   await page.route('**/api/test-enquiry', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
@@ -309,7 +313,7 @@ try {
 
   assert.deepEqual(errors, [], `Browser errors found:\n${errors.join('\n')}`);
   await context.close();
-  console.log('Static E2E passed: desktop, form, navigation, Lenis, motion, reduced motion, and mobile overflow verified.');
+  console.log('Static E2E passed: desktop, form, navigation, Lenis anchors, reduced motion, and mobile overflow verified.');
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

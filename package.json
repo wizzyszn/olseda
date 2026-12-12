@@ -12,8 +12,11 @@
     "dev": "pnpm build && python3 -m http.server 8081 --directory dist/site",
     "e2e": "node tests/static-e2e.mjs",
     "crawl": "node tests/static-crawl.mjs",
-    "qa": "pnpm build && pnpm crawl && pnpm e2e",
-    "package": "node scripts/package-static.mjs"
+    "qa": "pnpm build && pnpm crawl && pnpm e2e && pnpm e2e:wizard && pnpm e2e:process && pnpm e2e:motion",
+    "package": "node scripts/package-static.mjs",
+    "e2e:wizard": "node tests/wizard-e2e.mjs",
+    "e2e:process": "node tests/process-e2e.mjs",
+    "e2e:motion": "node tests/motion-e2e.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
